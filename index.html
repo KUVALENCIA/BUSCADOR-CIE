@@ -1,1153 +1,1140 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>CIE-10 &amp; CIE-11 • Buscador Clínico</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buscador Clínico CIE-10 y CIE-11</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #0f4c81;
-      --primary-dark: #093256;
-      --primary-light: #e8f1f8;
-      --accent: #0ea5e9;
-      --bg: #f4f7f9;
-      --card-bg: #ffffff;
-      --text-main: #1e293b;
-      --text-muted: #64748b;
-      --border: #cbd5e1;
-      --whatsapp: #25D366;
-      --danger: #ef4444;
-      --cie10-badge: #0284c7;
-      --cie11-badge: #7c3aed;
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --primary-soft: #e0f2fe;
+      --accent-teal: #0d9488;
+      --accent-teal-soft: #ccfbf1;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.10);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
-      background-color: var(--bg);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #e0f2fe 0%, var(--bg-app) 260px);
       color: var(--text-main);
+      min-height: 100vh;
       line-height: 1.5;
-      padding-bottom: 40px;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Encabezado con Logo */
-    header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary) 55%, #196db6);
-      color: white;
-      padding: 1.5rem 1rem 2.2rem;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
-    }
-
-    .header-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 1rem;
-      text-align: left;
-    }
-
-    .brand-logo {
-      width: 56px;
-      height: 56px;
-      flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 14px;
-      padding: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    }
-
-    .brand-logo svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    header h1 {
-      font-size: 1.45rem;
-      font-weight: 700;
-      letter-spacing: -0.4px;
-      line-height: 1.2;
-    }
-
-    header p {
-      font-size: 0.88rem;
-      opacity: 0.92;
-      margin-top: 0.25rem;
-    }
-
-    .version-pill {
-      display: inline-block;
-      margin-top: 0.45rem;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 0.12rem 0.55rem;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
+    h1, h2, h3, .brand-title, .code-badge {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     }
 
     .container {
-      max-width: 960px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 0 1rem 1rem;
+      padding: 24px 18px 56px;
     }
 
-    .search-card {
-      background: var(--card-bg);
-      border-radius: 12px;
-      padding: 1.25rem;
-      box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.08);
-      margin-top: -1.35rem;
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 20px;
     }
 
-    .search-box {
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-    }
-
-    .search-input-wrapper {
-      position: relative;
-      flex: 1;
+    .brand {
       display: flex;
       align-items: center;
+      gap: 14px;
     }
 
-    input[type="text"], textarea.notes-input {
-      width: 100%;
-      font-size: 0.98rem;
-      border: 2px solid var(--border);
-      border-radius: 8px;
-      outline: none;
-      transition: border-color 0.2s;
-      background: #ffffff;
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--accent-teal));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       color: var(--text-main);
     }
 
-    .search-input-wrapper input[type="text"] {
-      padding: 0.85rem 2.5rem 0.85rem 1rem;
-    }
-
-    input[type="text"]:focus, textarea.notes-input:focus {
-      border-color: var(--primary);
-    }
-
-    .btn-clear {
-      position: absolute;
-      right: 10px;
-      background: #e2e8f0;
-      border: none;
+    .brand-subtitle {
+      font-size: 0.86rem;
       color: var(--text-muted);
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      cursor: pointer;
-      display: none;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
-      font-weight: bold;
-    }
-
-    .btn-clear:hover {
-      background: #cbd5e1;
+      gap: 8px;
+      padding: 10px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
       color: var(--text-main);
-    }
-
-    .btn-voice {
-      background: var(--primary);
-      color: white;
-      border: none;
-      border-radius: 8px;
-      padding: 0.85rem 1rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      font-size: 0.95rem;
-      transition: all 0.2s;
-      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-decoration: none;
     }
 
-    .btn-voice:hover { background: var(--primary-dark); }
+    .btn:hover {
+      background: var(--bg-subtle);
+      border-color: #94a3b8;
+    }
 
-    .btn-voice.recording {
-      background: var(--danger);
-      animation: pulse 1.5s infinite;
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      border-color: #bae6fd;
+      color: var(--primary-hover);
+    }
+
+    .btn-soft:hover {
+      background: #bae6fd;
+    }
+
+    .btn-voice.listening {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: var(--danger);
+      animation: pulse 1.3s infinite;
     }
 
     @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
-      70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.25); }
+      50% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
     }
 
-    .filters {
-      display: flex;
-      gap: 0.5rem;
-      margin-top: 1rem;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .filter-group {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .filter-btn {
-      padding: 0.4rem 0.9rem;
-      border-radius: 20px;
+    /* Search & Controls Card */
+    .search-panel {
+      background: var(--bg-surface);
       border: 1px solid var(--border);
-      background: white;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 20px;
     }
 
-    .filter-btn.active {
-      background: var(--primary);
-      color: white;
-      border-color: var(--primary);
-    }
-
-    .btn-sync {
-      padding: 0.35rem 0.75rem;
-      border-radius: 20px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: var(--text-main);
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-sync:hover { background: #e2e8f0; }
-
-    .status-bar {
+    .mode-row {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 0.75rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid #f1f5f9;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--bg-surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .pill {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .pill strong {
+      color: var(--text-main);
+    }
+
+    .search-box-wrap {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .search-box-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .input-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 42px 13px 44px;
+      font-size: 1rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.14);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-light);
+      pointer-events: none;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      background: transparent;
+      border: none;
+      color: var(--text-light);
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .clear-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .filters-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .select-filter {
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      min-width: 220px;
+      flex: 1;
+      max-width: 420px;
+    }
+
+    /* Main Grid: Results + Clinical Note */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(290px, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-subtle);
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .results-list {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 640px;
+      overflow-y: auto;
+    }
+
+    .result-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: var(--bg-surface);
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .result-item:hover {
+      border-color: #7dd3fc;
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
+    }
+
+    .result-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .code-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .code-badge {
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+      border: 1px solid #bae6fd;
+      padding: 3px 10px;
+      border-radius: 7px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.02em;
+    }
+
+    .code-badge.cie11 {
+      background: var(--accent-teal-soft);
+      color: #0f766e;
+      border-color: #99f6e4;
+    }
+
+    .chapter-tag {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .result-desc {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .result-notes {
       font-size: 0.82rem;
       color: var(--text-muted);
     }
 
-    .selection-panel {
-      background: var(--primary-light);
-      border: 1px solid #bfdbfe;
-      border-radius: 10px;
-      padding: 1rem;
-      margin-top: 1.25rem;
-      display: none;
-    }
-
-    .selection-panel.visible { display: block; }
-
-    .selection-header {
+    .result-actions {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.75rem;
+      gap: 8px;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      margin-top: 2px;
     }
 
-    .selection-header h2 {
-      font-size: 1rem;
-      color: var(--primary);
-    }
-
-    .btn-mini-clear {
-      background: white;
-      border: 1px solid #93c5fd;
-      color: var(--primary);
-      padding: 0.25rem 0.6rem;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-mini-clear:hover { background: #dbeafe; }
-
-    /* Campos de Paciente y Notas */
-    .clinical-meta-box {
-      background: rgba(255, 255, 255, 0.75);
-      border: 1px solid #bfdbfe;
-      border-radius: 8px;
-      padding: 0.75rem;
-      margin-bottom: 0.9rem;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.6rem;
-    }
-
-    .meta-field label {
-      display: block;
+    .btn-xs {
+      padding: 6px 11px;
       font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-      margin-bottom: 0.25rem;
+      border-radius: 7px;
     }
 
-    .meta-field input[type="text"] {
-      padding: 0.55rem 0.75rem;
-      font-size: 0.92rem;
-      border-width: 1.5px;
+    /* Clinical Note Sidebar */
+    .note-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    textarea.notes-input {
-      padding: 0.55rem 0.75rem;
-      font-size: 0.92rem;
-      border-width: 1.5px;
-      min-height: 64px;
+    .note-textarea {
+      width: 100%;
+      min-height: 220px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      background: var(--bg-subtle);
       resize: vertical;
     }
 
-    .print-meta-summary {
+    .note-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .note-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Catalog Manager Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
       display: none;
-      margin-bottom: 1rem;
-      padding: 0.6rem 0.8rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      background: #f8fafc;
-      font-size: 0.95rem;
-    }
-
-    .selected-items-list {
-      list-style: none;
-      margin-bottom: 1rem;
-    }
-
-    .selected-items-list li {
-      background: white;
-      padding: 0.5rem 0.75rem;
-      border-radius: 6px;
-      margin-bottom: 0.4rem;
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-size: 0.9rem;
-      border: 1px solid #dbeafe;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
     }
 
-    .remove-item {
-      background: none;
-      border: none;
-      color: var(--danger);
-      cursor: pointer;
-      font-weight: bold;
-      padding: 0 0.4rem;
-    }
-
-    .action-bar {
+    .modal-backdrop.open {
       display: flex;
-      gap: 0.55rem;
-      flex-wrap: wrap;
     }
 
-    .btn-action {
-      padding: 0.6rem 0.95rem;
-      border: none;
-      border-radius: 6px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      color: white;
-      text-decoration: none;
-      transition: opacity 0.2s, transform 0.1s;
-    }
-
-    .btn-action:hover { opacity: 0.92; }
-    .btn-action:active { transform: scale(0.98); }
-    .btn-copy { background-color: #0284c7; }
-    .btn-wa { background-color: var(--whatsapp); }
-    .btn-email { background-color: #3b82f6; }
-    .btn-csv { background-color: #0f766e; }
-    .btn-txt { background-color: #4f46e5; }
-    .btn-print { background-color: #475569; }
-    .btn-clear-all { background-color: transparent; color: var(--danger); border: 1px solid var(--danger); }
-
-    .results-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.75rem;
-      margin-top: 1.25rem;
-    }
-
-    .code-card {
-      background: var(--card-bg);
+    .modal {
+      width: 100%;
+      max-width: 640px;
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      max-height: 90vh;
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1rem;
-      transition: transform 0.15s, box-shadow 0.15s;
+      flex-direction: column;
     }
 
-    .code-card:hover {
-      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-      border-color: #94a3b8;
-    }
-
-    .code-info { flex: 1; }
-
-    .code-header {
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
       display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.35rem;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 16px;
     }
 
-    .badge {
-      font-size: 0.72rem;
+    .field-label {
+      display: block;
+      font-size: 0.85rem;
       font-weight: 700;
-      padding: 0.15rem 0.5rem;
-      border-radius: 4px;
-      color: white;
-      text-transform: uppercase;
+      margin-bottom: 6px;
+      color: var(--text-main);
     }
 
-    .badge.cie10 { background-color: var(--cie10-badge); }
-    .badge.cie11 { background-color: var(--cie11-badge); }
-
-    .code-number {
-      font-weight: 800;
-      font-size: 1.05rem;
-      color: var(--primary);
-      font-family: monospace;
+    .text-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      font-size: 0.9rem;
     }
 
-    .code-category {
-      font-size: 0.78rem;
+    .help-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-size: 0.82rem;
       color: var(--text-muted);
     }
 
-    .code-title {
-      font-size: 0.98rem;
-      font-weight: 500;
-      color: var(--text-main);
-    }
-
-    .card-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-
-    .btn-small {
-      padding: 0.4rem 0.7rem;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--text-main);
-      white-space: nowrap;
+    .empty-state {
       text-align: center;
+      padding: 36px 18px;
+      color: var(--text-muted);
     }
 
-    .btn-small:hover { background: #e2e8f0; }
-
-    .btn-small.add {
-      background: var(--primary-light);
-      color: var(--primary);
-      border-color: #bfdbfe;
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+      z-index: 200;
     }
 
-    @media print {
-      body { background: white; padding: 0; }
-      header, .search-card, .results-grid, .action-bar, .remove-item, .clinical-meta-box, .btn-mini-clear {
-        display: none !important;
-      }
-      .selection-panel {
-        display: block !important;
-        background: white;
-        border: none;
-        padding: 0;
-        margin: 0;
-      }
-      .selection-header h2 {
-        font-size: 1.4rem;
-        border-bottom: 2px solid #000;
-        padding-bottom: 0.5rem;
-        margin-bottom: 0.8rem;
-        color: #000;
-      }
-      .print-meta-summary.has-content {
-        display: block !important;
-        background: white;
-        border: 1px solid #999;
-      }
-      .selected-items-list li {
-        border: none;
-        border-bottom: 1px solid #ccc;
-        border-radius: 0;
-        padding: 0.75rem 0;
-        font-size: 1.05rem;
-      }
-      .print-footer {
-        display: block !important;
-        margin-top: 2rem;
-        font-size: 0.85rem;
-        color: #555;
-      }
-    }
-
-    .print-footer { display: none; }
-
-    @media (max-width: 600px) {
-      .header-inner { justify-content: flex-start; }
-      header h1 { font-size: 1.25rem; }
-      .code-card { flex-direction: column; }
-      .card-actions { flex-direction: row; width: 100%; }
-      .btn-small { flex: 1; }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
     }
   </style>
 </head>
 <body>
-
-  <header>
-    <div class="header-inner">
-      <!-- Logo SVG Clínico -->
-      <div class="brand-logo" aria-label="Logo CIE Clínico">
-        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="4" y="4" width="56" height="56" rx="14" fill="#ffffff" fill-opacity="0.12"/>
-          <path d="M27 16H37V27H48V37H37V48H27V37H16V27H27V16Z" fill="#ffffff"/>
-          <circle cx="46" cy="18" r="7" fill="#38bdf8"/>
-          <path d="M43.5 18L45.3 19.8L48.8 16.3" stroke="#093256" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-      <div>
-        <h1>Clasificación Internacional de Enfermedades</h1>
-        <p>Consulta rápida CIE-10 y CIE-11 • Dictado por voz, impresión y envío</p>
-        <span class="version-pill" id="appVersionBadge">Versión 1.2.0</span>
-      </div>
-    </div>
-  </header>
-
   <div class="container">
-    <div class="search-card">
-      <div class="search-box">
-        <div class="search-input-wrapper">
-          <input type="text" id="searchInput" placeholder="Buscar por código (ej. O80, JA63.2) o enfermedad..." autocomplete="off">
-          <button class="btn-clear" id="clearBtn" title="Limpiar búsqueda">✖</button>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
         </div>
-        <button class="btn-voice" id="voiceBtn" title="Buscar por voz">
-          <span>🎤</span> <span id="voiceText">Dictar</span>
+        <div>
+          <div class="brand-title">Consulta Rápida CIE-10 y CIE-11</div>
+          <div class="brand-subtitle">Búsqueda diagnóstica, dictado por voz y carga de catálogos completos</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="openCatalogBtn" class="btn btn-soft" type="button">
+          Cargar / Actualizar Catálogo
+        </button>
+      </div>
+    </header>
+
+    <section class="search-panel">
+      <div class="mode-row">
+        <div class="segmented" role="tablist" aria-label="Clasificación diagnóstica">
+          <button id="tabCie10" class="seg-btn active" type="button" role="tab" aria-selected="true">CIE-10</button>
+          <button id="tabCie11" class="seg-btn" type="button" role="tab" aria-selected="false">CIE-11</button>
+        </div>
+
+        <div class="stats-row">
+          <span class="pill">Cargados: <strong id="loadedCount">0</strong></span>
+          <span class="pill">Coincidencias: <strong id="matchCount">0</strong></span>
+          <span class="pill" id="sourceBadge">Fuente: Catálogo base</span>
+        </div>
+      </div>
+
+      <div class="search-box-wrap">
+        <div class="input-group">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          <input
+            id="searchInput"
+            class="search-input"
+            type="search"
+            placeholder="Buscar por código o diagnóstico (ej. O80, diabetes, hipertensión, preeclampsia)..."
+            autocomplete="off"
+          />
+          <button id="clearSearchBtn" class="clear-btn" type="button" title="Limpiar búsqueda">✕</button>
+        </div>
+
+        <button id="voiceBtn" class="btn btn-voice" type="button" title="Dictar diagnóstico por voz">
+          🎤 Dictar
+        </button>
+
+        <button id="resetFilterBtn" class="btn" type="button">
+          Ver todos
         </button>
       </div>
 
-      <div class="filters">
-        <div class="filter-group">
-          <button class="filter-btn active" data-filter="ALL">Todos</button>
-          <button class="filter-btn" data-filter="CIE-10">CIE-10</button>
-          <button class="filter-btn" data-filter="CIE-11">CIE-11</button>
-          <button class="btn-sync" id="syncBtn" title="Forzar actualización desde GitHub / fuente externa">🔄 Actualizar ahora</button>
+      <div class="filters-row">
+        <select id="chapterFilter" class="select-filter" aria-label="Filtrar por capítulo o grupo">
+          <option value="ALL">Todos los capítulos / grupos</option>
+        </select>
+      </div>
+    </section>
+
+    <main class="workspace-grid">
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="resultsHeading">Resultados CIE-10</h2>
+          <span style="font-size:0.8rem; color:var(--text-light);" id="limitHint">Mostrando hasta 120 resultados</span>
         </div>
-        <div id="resultsCount">Cargando catálogo...</div>
-      </div>
+        <div id="resultsList" class="results-list"></div>
+      </section>
 
-      <div class="status-bar">
-        <span id="sourceInfo">Verificando versión...</span>
-        <span>Tip: escribe o dicta el código o diagnóstico</span>
-      </div>
-    </div>
-
-    <div class="selection-panel" id="selectionPanel">
-      <div class="selection-header">
-        <h2>📋 Diagnósticos Seleccionados (<span id="selectedCount">0</span>)</h2>
-        <button class="btn-mini-clear" id="clearMetaBtn" type="button">🧹 Limpiar paciente/notas</button>
-      </div>
-
-      <!-- Campos opcionales de paciente y notas clínicas -->
-      <div class="clinical-meta-box">
-        <div class="meta-field">
-          <label for="patientName">Paciente (opcional)</label>
-          <input type="text" id="patientName" placeholder="Nombre completo del paciente o folio...">
+      <aside class="card">
+        <div class="card-header">
+          <h2 class="card-title">Nota Diagnóstica</h2>
+          <button id="clearNoteBtn" class="btn btn-xs" type="button">Limpiar</button>
         </div>
-        <div class="meta-field">
-          <label for="clinicalNotes">Notas clínicas / observaciones (opcional)</label>
-          <textarea class="notes-input" id="clinicalNotes" placeholder="Indicaciones, evolución, hallazgos o comentarios adicionales..."></textarea>
+        <div class="note-body">
+          <textarea
+            id="clinicalNote"
+            class="note-textarea"
+            placeholder="Haz clic en '+ Nota' en cualquier diagnóstico para ir armando tu listado..."
+          ></textarea>
+          <div class="note-footer">
+            <button id="copyNoteBtn" class="btn btn-primary btn-xs" type="button">Copiar nota</button>
+          </div>
         </div>
-      </div>
-
-      <!-- Resumen visible solo al imprimir si hay datos -->
-      <div class="print-meta-summary" id="printMetaSummary"></div>
-
-      <ul class="selected-items-list" id="selectedList"></ul>
-
-      <div class="action-bar">
-        <button class="btn-action btn-copy" id="copyBtn">📋 Copiar</button>
-        <button class="btn-action btn-wa" id="shareWaBtn">📱 WhatsApp</button>
-        <button class="btn-action btn-email" id="shareEmailBtn">✉️ Email</button>
-        <button class="btn-action btn-csv" id="exportCsvBtn">📊 Exportar CSV</button>
-        <button class="btn-action btn-txt" id="exportTxtBtn">📄 Exportar TXT</button>
-        <button class="btn-action btn-print" id="printBtn">🖨️ Imprimir</button>
-        <button class="btn-action btn-clear-all" id="clearSelectionBtn">🗑️ Vaciar</button>
-      </div>
-      <div class="print-footer" id="printDate"></div>
-    </div>
-
-    <div class="results-grid" id="resultsContainer"></div>
+      </aside>
+    </main>
   </div>
 
+  <!-- Modal para cargar catálogo completo -->
+  <div id="catalogModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="card-header">
+        <h3 class="card-title" id="modalTitle">Cargar Catálogo Completo (JSON o CSV)</h3>
+        <button id="closeCatalogBtn" class="btn btn-xs" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <label class="field-label" for="catalogStandardSelect">Clasificación a actualizar</label>
+          <select id="catalogStandardSelect" class="text-input">
+            <option value="cie10">CIE-10</option>
+            <option value="cie11">CIE-11</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="field-label" for="catalogFileInput">Subir archivo local (.json o .csv)</label>
+          <input id="catalogFileInput" class="text-input" type="file" accept=".json,.csv,application/json,text/csv" />
+        </div>
+
+        <div>
+          <label class="field-label" for="catalogUrlInput">O cargar desde URL pública (.json o .csv)</label>
+          <div style="display:flex; gap:8px;">
+            <input
+              id="catalogUrlInput"
+              class="text-input"
+              type="url"
+              placeholder="https://raw.githubusercontent.com/.../codes.json"
+            />
+            <button id="fetchUrlBtn" class="btn btn-primary" type="button">Cargar URL</button>
+          </div>
+        </div>
+
+        <div class="help-box">
+          <strong>Formatos aceptados:</strong><br/>
+          • <strong>JSON:</strong> arreglo de objetos con campos como <code>code</code> / <code>codigo</code>, <code>title</code> / <code>description</code> / <code>nombre</code> y opcionalmente <code>chapter</code> / <code>capitulo</code>.<br/>
+          • <strong>CSV:</strong> columnas separadas por coma o punto y coma (ej. <code>codigo,descripcion,capitulo</code>). Los datos cargados se guardan en el navegador para la clasificación seleccionada.
+        </div>
+
+        <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <button id="restoreDefaultBtn" class="btn btn-xs" type="button">Restaurar catálogo base</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <script>
-    // =========================================================================
-    // CONFIGURACIÓN Y CONTROL DE VERSIONES (ACTUALIZACIÓN AUTOMÁTICA)
-    // =========================================================================
-    const CONFIG = {
-      APP_VERSION: "1.2.0",
-      GOOGLE_SHEET_CSV_URL: "",
-      EXTERNAL_JSON_URL: "./cie-data.json",
-      CACHE_PREFIX: "cie_catalog_v_"
+    // Catálogo base inicial (para uso inmediato antes de cargar un archivo completo)
+    const BASE_CATALOG = {
+      cie10: [
+        { code: "E10.9", title: "Diabetes mellitus insulinodependiente, sin mención de complicación", chapter: "Cap. IV - Enfermedades endocrinas, nutricionales y metabólicas" },
+        { code: "E11.9", title: "Diabetes mellitus no insulinodependiente, sin mención de complicación", chapter: "Cap. IV - Enfermedades endocrinas, nutricionales y metabólicas" },
+        { code: "I10", title: "Hipertensión esencial (primaria)", chapter: "Cap. IX - Enfermedades del sistema circulatorio" },
+        { code: "J06.9", title: "Infección aguda de las vías respiratorias superiores, no especificada", chapter: "Cap. X - Enfermedades del sistema respiratorio" },
+        { code: "K29.7", title: "Gastritis, no especificada", chapter: "Cap. XI - Enfermedades del sistema digestivo" },
+        { code: "N39.0", title: "Infección de vías urinarias, sitio no especificado", chapter: "Cap. XIV - Enfermedades del aparato genitourinario" },
+        { code: "O14.1", title: "Preeclampsia severa", chapter: "Cap. XV - Embarazo, parto y puerperio" },
+        { code: "O80.0", title: "Parto único espontáneo", chapter: "Cap. XV - Embarazo, parto y puerperio" }
+      ],
+      cie11: [
+        { code: "5A10", title: "Diabetes mellitus tipo 1", chapter: "Enfermedades endocrinas, nutricionales o metabólicas" },
+        { code: "5A11", title: "Diabetes mellitus tipo 2", chapter: "Enfermedades endocrinas, nutricionales o metabólicas" },
+        { code: "BA00", title: "Hipertensión esencial", chapter: "Enfermedades del sistema circulatorio" },
+        { code: "CA07.0", title: "Infección aguda de las vías respiratorias superiores", chapter: "Enfermedades del sistema respiratorio" },
+        { code: "DA42.0", title: "Gastritis", chapter: "Enfermedades del sistema digestivo" },
+        { code: "GB60", title: "Infección del tracto urinario, sitio no especificado", chapter: "Enfermedades del sistema genitourinario" },
+        { code: "JA24.1", title: "Preeclampsia grave", chapter: "Embarazo, parto o puerperio" },
+        { code: "JB00.0", title: "Parto espontáneo único", chapter: "Embarazo, parto o puerperio" }
+      ]
     };
 
-    document.getElementById("appVersionBadge").textContent = `Versión ${CONFIG.APP_VERSION}`;
+    const STORAGE_KEYS = {
+      cie10: "app_cie10_custom_v1",
+      cie11: "app_cie11_custom_v1",
+      note: "app_cie_clinical_note_v1"
+    };
 
-    const fallbackDatabase = [
-      { version: "CIE-10", code: "O80.0", category: "Embarazo y parto", title: "Parto único espontáneo, presentación cefálica de vértice" },
-      { version: "CIE-10", code: "O82.0", category: "Embarazo y parto", title: "Parto por cesárea electiva" },
-      { version: "CIE-10", code: "O24.4", category: "Embarazo y parto", title: "Diabetes mellitus que se origina con el embarazo (gestacional)" },
-      { version: "CIE-10", code: "O14.9", category: "Embarazo y parto", title: "Preeclampsia, no especificada" },
-      { version: "CIE-10", code: "N80.0", category: "Sistema genitourinario", title: "Endometriosis del útero (Adenomiosis)" },
-      { version: "CIE-10", code: "D25.9", category: "Neoplasias", title: "Leiomioma del útero, sin otra especificación (Miomatosis uterina)" },
-      { version: "CIE-10", code: "E28.2", category: "Sistema endocrino", title: "Síndrome de ovario poliquístico (SOP)" },
-      { version: "CIE-10", code: "I10", category: "Sistema circulatorio", title: "Hipertensión esencial (primaria)" },
-      { version: "CIE-10", code: "E11.9", category: "Sistema endocrino", title: "Diabetes mellitus tipo 2, sin mención de complicación" },
-      { version: "CIE-11", code: "JB20.0", category: "Embarazo o parto", title: "Parto único espontáneo" },
-      { version: "CIE-11", code: "JB22.0", category: "Embarazo o parto", title: "Parto por cesárea electiva" },
-      { version: "CIE-11", code: "JA63.2", category: "Embarazo o parto", title: "Diabetes mellitus gestacional" },
-      { version: "CIE-11", code: "JA24.Z", category: "Embarazo o parto", title: "Preeclampsia, sin especificación" },
-      { version: "CIE-11", code: "GA10.B", category: "Sistema genitourinario", title: "Endometriosis del útero" },
-      { version: "CIE-11", code: "2E86.0", category: "Neoplasias", title: "Leiomioma del útero" },
-      { version: "CIE-11", code: "5A80.1", category: "Sistema endocrino", title: "Síndrome del ovario poliquístico" },
-      { version: "CIE-11", code: "BA00.Z", category: "Sistema circulatorio", title: "Hipertensión esencial, sin especificación" },
-      { version: "CIE-11", code: "5A11", category: "Sistema endocrino", title: "Diabetes mellitus tipo 2" }
-    ];
+    let currentStandard = "cie10";
+    let catalogs = {
+      cie10: [...BASE_CATALOG.cie10],
+      cie11: [...BASE_CATALOG.cie11]
+    };
 
-    let cieDatabase = [...fallbackDatabase];
-    let currentFilter = "ALL";
-    let selectedCodes = [];
+    const els = {
+      tabCie10: document.getElementById("tabCie10"),
+      tabCie11: document.getElementById("tabCie11"),
+      loadedCount: document.getElementById("loadedCount"),
+      matchCount: document.getElementById("matchCount"),
+      sourceBadge: document.getElementById("sourceBadge"),
+      searchInput: document.getElementById("searchInput"),
+      clearSearchBtn: document.getElementById("clearSearchBtn"),
+      voiceBtn: document.getElementById("voiceBtn"),
+      resetFilterBtn: document.getElementById("resetFilterBtn"),
+      chapterFilter: document.getElementById("chapterFilter"),
+      resultsHeading: document.getElementById("resultsHeading"),
+      resultsList: document.getElementById("resultsList"),
+      clinicalNote: document.getElementById("clinicalNote"),
+      copyNoteBtn: document.getElementById("copyNoteBtn"),
+      clearNoteBtn: document.getElementById("clearNoteBtn"),
+      openCatalogBtn: document.getElementById("openCatalogBtn"),
+      closeCatalogBtn: document.getElementById("closeCatalogBtn"),
+      catalogModal: document.getElementById("catalogModal"),
+      catalogStandardSelect: document.getElementById("catalogStandardSelect"),
+      catalogFileInput: document.getElementById("catalogFileInput"),
+      catalogUrlInput: document.getElementById("catalogUrlInput"),
+      fetchUrlBtn: document.getElementById("fetchUrlBtn"),
+      restoreDefaultBtn: document.getElementById("restoreDefaultBtn"),
+      toast: document.getElementById("toast")
+    };
 
-    const searchInput = document.getElementById("searchInput");
-    const clearBtn = document.getElementById("clearBtn");
-    const voiceBtn = document.getElementById("voiceBtn");
-    const voiceText = document.getElementById("voiceText");
-    const filterBtns = document.querySelectorAll(".filter-btn");
-    const syncBtn = document.getElementById("syncBtn");
-    const resultsContainer = document.getElementById("resultsContainer");
-    const resultsCount = document.getElementById("resultsCount");
-    const sourceInfo = document.getElementById("sourceInfo");
-
-    const selectionPanel = document.getElementById("selectionPanel");
-    const selectedList = document.getElementById("selectedList");
-    const selectedCount = document.getElementById("selectedCount");
-    const patientNameInput = document.getElementById("patientName");
-    const clinicalNotesInput = document.getElementById("clinicalNotes");
-    const clearMetaBtn = document.getElementById("clearMetaBtn");
-    const printMetaSummary = document.getElementById("printMetaSummary");
-    const copyBtn = document.getElementById("copyBtn");
-
-    function getClinicalMeta() {
-      return {
-        patient: patientNameInput.value.trim(),
-        notes: clinicalNotesInput.value.trim()
-      };
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => els.toast.classList.remove("show"), 2400);
     }
 
-    function syncPrintMetaSummary() {
-      const { patient, notes } = getClinicalMeta();
-      const parts = [];
-      if (patient) parts.push(`<div><strong>Paciente:</strong> ${escapeHtml(patient)}</div>`);
-      if (notes) parts.push(`<div style="margin-top:0.35rem;"><strong>Notas clínicas:</strong> ${escapeHtml(notes).replace(/\n/g, "<br>")}</div>`);
+    function normalizeText(str) {
+      return (str || "")
+        .toString()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    }
 
-      if (parts.length > 0) {
-        printMetaSummary.innerHTML = parts.join("");
-        printMetaSummary.classList.add("has-content");
-      } else {
-        printMetaSummary.innerHTML = "";
-        printMetaSummary.classList.remove("has-content");
+    function normalizeItem(raw, fallbackChapter = "General") {
+      const code = (raw.code || raw.codigo || raw.id || raw.clave || "").toString().trim();
+      const title = (raw.title || raw.description || raw.descripcion || raw.nombre || raw.name || "").toString().trim();
+      const chapter = (raw.chapter || raw.capitulo || raw.grupo || raw.category || fallbackChapter).toString().trim() || fallbackChapter;
+      const notes = (raw.notes || raw.notas || raw.inclusion || "").toString().trim();
+      if (!code || !title) return null;
+      return { code, title, chapter, notes };
+    }
+
+    function parseCatalogContent(text, filename = "") {
+      const trimmed = text.trim();
+      if (!trimmed) throw new Error("El archivo está vacío.");
+
+      if (trimmed.startsWith("[") || trimmed.startsWith("{") || filename.endsWith(".json")) {
+        const parsed = JSON.parse(trimmed);
+        const arr = Array.isArray(parsed) ? parsed : (parsed.codes || parsed.items || parsed.data || []);
+        if (!Array.isArray(arr)) throw new Error("El JSON no contiene una lista de códigos.");
+        return arr.map(item => normalizeItem(item)).filter(Boolean);
       }
+
+      // Parseo CSV básico con soporte para comillas
+      const lines = trimmed.split(/\r?\n/).filter(l => l.trim().length > 0);
+      if (lines.length < 2) throw new Error("El CSV no tiene suficientes filas.");
+      const delimiter = lines[0].includes(";") && !lines[0].includes(",") ? ";" : ",";
+
+      const splitRow = (line) => {
+        const result = [];
+        let cur = "";
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            inQuotes = !inQuotes;
+          } else if (ch === delimiter && !inQuotes) {
+            result.push(cur.trim());
+            cur = "";
+          } else {
+            cur += ch;
+          }
+        }
+        result.push(cur.trim());
+        return result;
+      };
+
+      const headers = splitRow(lines[0]).map(h => normalizeText(h));
+      const codeIdx = headers.findIndex(h => ["code", "codigo", "clave", "id"].includes(h));
+      const titleIdx = headers.findIndex(h => ["title", "description", "descripcion", "nombre", "diagnostico"].includes(h));
+      const chapIdx = headers.findIndex(h => ["chapter", "capitulo", "grupo", "categoria"].includes(h));
+
+      return lines.slice(1).map(line => {
+        const cols = splitRow(line);
+        const code = cols[codeIdx >= 0 ? codeIdx : 0] || "";
+        const title = cols[titleIdx >= 0 ? titleIdx : 1] || "";
+        const chapter = chapIdx >= 0 ? (cols[chapIdx] || "General") : "General";
+        return normalizeItem({ code, title, chapter });
+      }).filter(Boolean);
     }
 
-    function escapeHtml(text) {
-      return String(text)
+    function loadPersistedCatalogs() {
+      ["cie10", "cie11"].forEach(std => {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEYS[std]);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              catalogs[std] = parsed;
+            }
+          }
+        } catch (_) {}
+      });
+
+      const savedNote = localStorage.getItem(STORAGE_KEYS.note);
+      if (savedNote) els.clinicalNote.value = savedNote;
+    }
+
+    function populateChapterFilter() {
+      const list = catalogs[currentStandard];
+      const chapters = [...new Set(list.map(i => i.chapter).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
+      els.chapterFilter.innerHTML = `<option value="ALL">Todos los capítulos / grupos (${chapters.length})</option>`;
+      chapters.forEach(ch => {
+        const opt = document.createElement("option");
+        opt.value = ch;
+        opt.textContent = ch;
+        els.chapterFilter.appendChild(opt);
+      });
+    }
+
+    function renderResults() {
+      const list = catalogs[currentStandard];
+      const queryNorm = normalizeText(els.searchInput.value);
+      const terms = queryNorm ? queryNorm.split(/\s+/) : [];
+      const selectedChapter = els.chapterFilter.value;
+
+      els.resultsHeading.textContent = currentStandard === "cie10" ? "Resultados CIE-10" : "Resultados CIE-11";
+      els.loadedCount.textContent = list.length.toLocaleString("es-MX");
+
+      const hasCustom = Boolean(localStorage.getItem(STORAGE_KEYS[currentStandard]));
+      els.sourceBadge.textContent = hasCustom ? "Fuente: Catálogo cargado" : "Fuente: Catálogo base";
+
+      const filtered = list.filter(item => {
+        if (selectedChapter !== "ALL" && item.chapter !== selectedChapter) return false;
+        if (!terms.length) return true;
+        const haystack = normalizeText(`${item.code} ${item.title} ${item.chapter} ${item.notes}`);
+        return terms.every(t => haystack.includes(t));
+      });
+
+      els.matchCount.textContent = filtered.length.toLocaleString("es-MX");
+
+      const maxDisplay = 120;
+      const visible = filtered.slice(0, maxDisplay);
+
+      if (!visible.length) {
+        els.resultsList.innerHTML = `
+          <div class="empty-state">
+            No se encontraron diagnósticos que coincidan con tu búsqueda.
+          </div>
+        `;
+        return;
+      }
+
+      els.resultsList.innerHTML = "";
+      visible.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "result-item";
+
+        const badgeClass = currentStandard === "cie11" ? "code-badge cie11" : "code-badge";
+        const labelStd = currentStandard === "cie10" ? "CIE-10" : "CIE-11";
+
+        card.innerHTML = `
+          <div class="result-top">
+            <div class="code-group">
+              <span class="${badgeClass}">${escapeHtml(item.code)}</span>
+              <span class="chapter-tag">${escapeHtml(labelStd)}</span>
+            </div>
+            <span class="chapter-tag">${escapeHtml(item.chapter)}</span>
+          </div>
+          <div class="result-desc">${escapeHtml(item.title)}</div>
+          ${item.notes ? `<div class="result-notes">${escapeHtml(item.notes)}</div>` : ""}
+          <div class="result-actions">
+            <button class="btn btn-xs copy-one-btn" type="button">Copiar código y diagnóstico</button>
+            <button class="btn btn-soft btn-xs add-note-btn" type="button">+ Agregar a nota</button>
+          </div>
+        `;
+
+        card.querySelector(".copy-one-btn").addEventListener("click", () => {
+          const textToCopy = `${item.code} - ${item.title} (${labelStd})`;
+          navigator.clipboard?.writeText(textToCopy);
+          showToast(`Copiado: ${item.code}`);
+        });
+
+        card.querySelector(".add-note-btn").addEventListener("click", () => {
+          const line = `• [${labelStd} ${item.code}] ${item.title}`;
+          const current = els.clinicalNote.value.trim();
+          els.clinicalNote.value = current ? `${current}\n${line}` : line;
+          localStorage.setItem(STORAGE_KEYS.note, els.clinicalNote.value);
+          showToast(`Agregado a nota: ${item.code}`);
+        });
+
+        els.resultsList.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
 
-    patientNameInput.addEventListener("input", syncPrintMetaSummary);
-    clinicalNotesInput.addEventListener("input", syncPrintMetaSummary);
-
-    clearMetaBtn.addEventListener("click", () => {
-      patientNameInput.value = "";
-      clinicalNotesInput.value = "";
-      syncPrintMetaSummary();
-    });
-
-    // =========================================================================
-    // LIMPIEZA DE CACHÉ DE VERSIONES ANTERIORES
-    // =========================================================================
-    function clearOldVersionCaches() {
-      const currentKey = CONFIG.CACHE_PREFIX + CONFIG.APP_VERSION;
-      Object.keys(localStorage).forEach(key => {
-        if (key.startsWith(CONFIG.CACHE_PREFIX) && key !== currentKey) {
-          localStorage.removeItem(key);
-        }
-      });
+    function setStandard(std) {
+      currentStandard = std;
+      const is10 = std === "cie10";
+      els.tabCie10.classList.toggle("active", is10);
+      els.tabCie11.classList.toggle("active", !is10);
+      els.tabCie10.setAttribute("aria-selected", String(is10));
+      els.tabCie11.setAttribute("aria-selected", String(!is10));
+      populateChapterFilter();
+      renderResults();
     }
 
-    function withCacheBuster(url) {
-      const sep = url.includes("?") ? "&" : "?";
-      return `${url}${sep}v=${encodeURIComponent(CONFIG.APP_VERSION)}&t=${Date.now()}`;
-    }
-
-    // =========================================================================
-    // PARSER CSV Y NORMALIZACIÓN
-    // =========================================================================
-    function parseCSV(csvText) {
-      const rows = [];
-      let row = [];
-      let current = "";
-      let inQuotes = false;
-
-      for (let i = 0; i < csvText.length; i++) {
-        const char = csvText[i];
-        const nextChar = csvText[i + 1];
-
-        if (char === '"') {
-          if (inQuotes && nextChar === '"') {
-            current += '"';
-            i++;
-          } else {
-            inQuotes = !inQuotes;
-          }
-        } else if (char === "," && !inQuotes) {
-          row.push(current.trim());
-          current = "";
-        } else if ((char === "\n" || char === "\r") && !inQuotes) {
-          if (char === "\r" && nextChar === "\n") i++;
-          row.push(current.trim());
-          if (row.some(cell => cell.length > 0)) rows.push(row);
-          row = [];
-          current = "";
-        } else {
-          current += char;
-        }
+    function applyImportedCatalog(std, items) {
+      if (!items.length) {
+        showToast("No se encontraron registros válidos en el archivo.");
+        return;
       }
-      if (current.length > 0 || row.length > 0) {
-        row.push(current.trim());
-        if (row.some(cell => cell.length > 0)) rows.push(row);
-      }
-
-      if (rows.length < 2) return [];
-      const headers = rows[0].map(h => h.toLowerCase().trim());
-
-      return rows.slice(1).map(cols => {
-        const obj = {};
-        headers.forEach((h, idx) => { obj[h] = cols[idx] || ""; });
-        return normalizeRecord(obj);
-      }).filter(Boolean);
-    }
-
-    function normalizeRecord(raw) {
-      const versionRaw = (raw.version || raw.cie || raw.tipo || "").toUpperCase();
-      const version = versionRaw.includes("11") ? "CIE-11" : "CIE-10";
-      const code = (raw.code || raw.codigo || raw.clave || "").trim();
-      const title = (raw.title || raw.descripcion || raw.enfermedad || raw.nombre || "").trim();
-      const category = (raw.category || raw.categoria || raw.capitulo || "General").trim();
-
-      if (!code || !title) return null;
-      return { version, code, category, title };
-    }
-
-    // =========================================================================
-    // CARGA AUTOMÁTICA CON SINCRONIZACIÓN DE VERSIÓN EN GITHUB
-    // =========================================================================
-    async function loadCatalog(forceRemote = false) {
-      clearOldVersionCaches();
-      const cacheKey = CONFIG.CACHE_PREFIX + CONFIG.APP_VERSION;
-
-      if (!forceRemote) {
-        const cachedRaw = localStorage.getItem(cacheKey);
-        if (cachedRaw) {
-          try {
-            const parsed = JSON.parse(cachedRaw);
-            if (Array.isArray(parsed.data) && parsed.data.length > 0) {
-              cieDatabase = parsed.data;
-              sourceInfo.textContent = `Fuente: ${parsed.sourceLabel} (v${CONFIG.APP_VERSION})`;
-              renderResults();
-            }
-          } catch (_) {}
-        }
-      }
-
+      catalogs[std] = items;
       try {
-        if (CONFIG.GOOGLE_SHEET_CSV_URL) {
-          sourceInfo.textContent = "Sincronizando con Google Sheets...";
-          const res = await fetch(withCacheBuster(CONFIG.GOOGLE_SHEET_CSV_URL), { cache: "no-store" });
-          if (!res.ok) throw new Error("Error al leer CSV");
-          const csvText = await res.text();
-          const data = parseCSV(csvText);
-          if (data.length > 0) {
-            cieDatabase = data;
-            localStorage.setItem(cacheKey, JSON.stringify({ data, sourceLabel: "Google Sheets" }));
-            sourceInfo.textContent = `Fuente: Google Sheets (v${CONFIG.APP_VERSION})`;
-            renderResults();
-            return;
-          }
-        }
-
-        if (CONFIG.EXTERNAL_JSON_URL) {
-          sourceInfo.textContent = "Sincronizando con GitHub...";
-          const res = await fetch(withCacheBuster(CONFIG.EXTERNAL_JSON_URL), { cache: "no-store" });
-          if (!res.ok) throw new Error("Error al leer JSON");
-          const json = await res.json();
-          const data = (Array.isArray(json) ? json : []).map(normalizeRecord).filter(Boolean);
-          if (data.length > 0) {
-            cieDatabase = data;
-            localStorage.setItem(cacheKey, JSON.stringify({ data, sourceLabel: "GitHub (cie-data.json)" }));
-            sourceInfo.textContent = `Fuente: GitHub cie-data.json (v${CONFIG.APP_VERSION})`;
-            renderResults();
-            return;
-          }
-        }
-      } catch (err) {
-        console.warn("Usando catálogo interno de respaldo:", err);
+        localStorage.setItem(STORAGE_KEYS[std], JSON.stringify(items));
+      } catch (_) {
+        showToast("Cargado en memoria (límite de almacenamiento del navegador alcanzado).");
       }
-
-      if (!localStorage.getItem(cacheKey)) {
-        cieDatabase = [...fallbackDatabase];
-        sourceInfo.textContent = `Fuente: Base interna (v${CONFIG.APP_VERSION})`;
-        renderResults();
-      }
+      setStandard(std);
+      els.catalogModal.classList.remove("open");
+      showToast(`${items.length.toLocaleString("es-MX")} códigos cargados en ${std.toUpperCase()}`);
     }
 
-    // =========================================================================
-    // BÚSQUEDA Y RENDERIZADO
-    // =========================================================================
-    function normalizeText(text) {
-      return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    }
-
-    function renderResults() {
-      const query = normalizeText(searchInput.value.trim());
-      clearBtn.style.display = query.length > 0 ? "flex" : "none";
-
-      const filtered = cieDatabase.filter(item => {
-        const matchesVersion = currentFilter === "ALL" || item.version === currentFilter;
-        const matchesQuery =
-          normalizeText(item.code).includes(query) ||
-          normalizeText(item.title).includes(query) ||
-          normalizeText(item.category).includes(query);
-        return matchesVersion && matchesQuery;
-      });
-
-      resultsCount.textContent = `${filtered.length} resultado(s) de ${cieDatabase.length}`;
-      resultsContainer.innerHTML = "";
-
-      if (filtered.length === 0) {
-        resultsContainer.innerHTML = `
-          <div style="text-align:center; padding: 2rem; color: var(--text-muted); background: white; border-radius: 10px; border: 1px solid var(--border);">
-            No se encontraron diagnósticos que coincidan con "<strong>${searchInput.value}</strong>".
-          </div>`;
+    // Dictado por voz
+    function initVoice() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        els.voiceBtn.addEventListener("click", () => {
+          showToast("El dictado por voz no está disponible en este navegador.");
+        });
         return;
       }
 
-      filtered.slice(0, 200).forEach(item => {
-        const badgeClass = item.version === "CIE-10" ? "cie10" : "cie11";
-        const isSelected = selectedCodes.some(s => s.code === item.code && s.version === item.version);
-
-        const card = document.createElement("div");
-        card.className = "code-card";
-        card.innerHTML = `
-          <div class="code-info">
-            <div class="code-header">
-              <span class="badge ${badgeClass}">${item.version}</span>
-              <span class="code-number">${item.code}</span>
-              <span class="code-category">• ${item.category}</span>
-            </div>
-            <div class="code-title">${item.title}</div>
-          </div>
-          <div class="card-actions">
-            <button class="btn-small add" onclick="toggleSelect('${item.version}', '${item.code}')">
-              ${isSelected ? "✓ Seleccionado" : "+ Seleccionar"}
-            </button>
-            <button class="btn-small" onclick="sendSingleWhatsApp('${item.version}', '${item.code}', '${item.title.replace(/'/g, "\\'")}')">
-              📱 WhatsApp
-            </button>
-          </div>
-        `;
-        resultsContainer.appendChild(card);
-      });
-    }
-
-    // =========================================================================
-    // SELECCIÓN, COPIADO, WHATSAPP, EMAIL, EXPORTACIÓN E IMPRESIÓN
-    // =========================================================================
-    window.toggleSelect = function(version, code) {
-      const index = selectedCodes.findIndex(item => item.version === version && item.code === code);
-      if (index > -1) {
-        selectedCodes.splice(index, 1);
-      } else {
-        const found = cieDatabase.find(item => item.version === version && item.code === code);
-        if (found) selectedCodes.push(found);
-      }
-      updateSelectionUI();
-      renderResults();
-    };
-
-    function updateSelectionUI() {
-      selectedCount.textContent = selectedCodes.length;
-      if (selectedCodes.length === 0) {
-        selectionPanel.classList.remove("visible");
-        return;
-      }
-
-      selectionPanel.classList.add("visible");
-      syncPrintMetaSummary();
-      selectedList.innerHTML = "";
-      selectedCodes.forEach((item, idx) => {
-        const li = document.createElement("li");
-        li.innerHTML = `
-          <span><strong>[${item.version}] ${item.code}</strong> - ${item.title}</span>
-          <button class="remove-item" onclick="removeSelected(${idx})" title="Quitar">✖</button>
-        `;
-        selectedList.appendChild(li);
-      });
-    }
-
-    window.removeSelected = function(index) {
-      selectedCodes.splice(index, 1);
-      updateSelectionUI();
-      renderResults();
-    };
-
-    function formatPlainText() {
-      const now = new Date().toLocaleString("es-MX");
-      const { patient, notes } = getClinicalMeta();
-      let text = `Códigos Diagnósticos (CIE-10 / CIE-11)\nFecha: ${now}\n`;
-      if (patient) text += `Paciente: ${patient}\n`;
-      if (notes) text += `Notas clínicas: ${notes}\n`;
-      text += `\n`;
-      selectedCodes.forEach(item => {
-        text += `[${item.version}] ${item.code} - ${item.title} (${item.category})\n`;
-      });
-      return text.trim();
-    }
-
-    function formatWhatsAppText() {
-      const { patient, notes } = getClinicalMeta();
-      let text = "*Códigos Diagnósticos (CIE):*\n";
-      if (patient) text += `*Paciente:* ${patient}\n`;
-      if (notes) text += `*Notas:* ${notes}\n`;
-      text += `\n`;
-      selectedCodes.forEach(item => {
-        text += `• *[${item.version}] ${item.code}:* ${item.title}\n`;
-      });
-      return text.trim();
-    }
-
-    function triggerDownload(content, filename, mimeType) {
-      const blob = new Blob(["\uFEFF" + content], { type: mimeType });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-
-    function escapeCsvField(value) {
-      const str = String(value ?? "");
-      return `"${str.replace(/"/g, '""')}"`;
-    }
-
-    copyBtn.addEventListener("click", async () => {
-      if (selectedCodes.length === 0) return;
-      const text = formatPlainText();
-      let copied = false;
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        try {
-          await navigator.clipboard.writeText(text);
-          copied = true;
-        } catch (_) {}
-      }
-
-      if (!copied) {
-        const textarea = document.createElement("textarea");
-        textarea.value = text;
-        textarea.style.position = "fixed";
-        textarea.style.opacity = "0";
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand("copy");
-        document.body.removeChild(textarea);
-        copied = true;
-      }
-
-      if (copied) {
-        const prev = copyBtn.textContent;
-        copyBtn.textContent = "✓ Copiado";
-        setTimeout(() => { copyBtn.textContent = prev; }, 1600);
-      }
-    });
-
-    document.getElementById("exportCsvBtn").addEventListener("click", () => {
-      if (selectedCodes.length === 0) return;
-      const { patient, notes } = getClinicalMeta();
-      const headers = ["patient", "notes", "version", "code", "category", "title"];
-      const lines = [
-        headers.join(","),
-        ...selectedCodes.map(item =>
-          [patient, notes, item.version, item.code, item.category, item.title].map(escapeCsvField).join(",")
-        )
-      ];
-      triggerDownload(lines.join("\n"), "codigos-cie-seleccionados.csv", "text/csv;charset=utf-8;");
-    });
-
-    document.getElementById("exportTxtBtn").addEventListener("click", () => {
-      if (selectedCodes.length === 0) return;
-      triggerDownload(formatPlainText(), "codigos-cie-seleccionados.txt", "text/plain;charset=utf-8;");
-    });
-
-    window.sendSingleWhatsApp = function(version, code, title) {
-      const { patient, notes } = getClinicalMeta();
-      let text = `*Diagnóstico Médico:*\n`;
-      if (patient) text += `*Paciente:* ${patient}\n`;
-      text += `• *[${version}] ${code}:* ${title}\n`;
-      if (notes) text += `*Notas:* ${notes}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(text.trim())}`, "_blank");
-    };
-
-    document.getElementById("shareWaBtn").addEventListener("click", () => {
-      window.open(`https://wa.me/?text=${encodeURIComponent(formatWhatsAppText())}`, "_blank");
-    });
-
-    document.getElementById("shareEmailBtn").addEventListener("click", () => {
-      const { patient } = getClinicalMeta();
-      const subject = patient
-        ? `Códigos Diagnósticos CIE-10 / CIE-11 - ${patient}`
-        : "Códigos Diagnósticos CIE-10 / CIE-11";
-      const body = formatPlainText();
-      window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    });
-
-    document.getElementById("printBtn").addEventListener("click", () => {
-      syncPrintMetaSummary();
-      const now = new Date();
-      document.getElementById("printDate").textContent = `Documento generado el ${now.toLocaleDateString('es-MX')} a las ${now.toLocaleTimeString('es-MX')}`;
-      window.print();
-    });
-
-    document.getElementById("clearSelectionBtn").addEventListener("click", () => {
-      selectedCodes = [];
-      updateSelectionUI();
-      renderResults();
-    });
-
-    // =========================================================================
-    // EVENTOS DE BÚSQUEDA, FILTROS Y DICTADO POR VOZ
-    // =========================================================================
-    searchInput.addEventListener("input", renderResults);
-
-    clearBtn.addEventListener("click", () => {
-      searchInput.value = "";
-      searchInput.focus();
-      renderResults();
-    });
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        filterBtns.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentFilter = btn.dataset.filter;
-        renderResults();
-      });
-    });
-
-    syncBtn.addEventListener("click", () => loadCatalog(true));
-
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-    if (SpeechRecognition) {
       const recognition = new SpeechRecognition();
       recognition.lang = "es-MX";
       recognition.interimResults = false;
       recognition.maxAlternatives = 1;
 
-      voiceBtn.addEventListener("click", () => {
-        if (voiceBtn.classList.contains("recording")) {
+      let active = false;
+
+      els.voiceBtn.addEventListener("click", () => {
+        if (active) {
           recognition.stop();
-        } else {
-          try {
-            recognition.start();
-          } catch (e) {
-            console.error("Error al iniciar micrófono:", e);
-          }
+          return;
         }
+        try {
+          recognition.start();
+        } catch (_) {}
       });
 
       recognition.onstart = () => {
-        voiceBtn.classList.add("recording");
-        voiceText.textContent = "Escuchando...";
-      };
-
-      recognition.onresult = (event) => {
-        const transcript = event.results[0][0].transcript.replace(/\.$/, "");
-        searchInput.value = transcript;
-        renderResults();
-      };
-
-      recognition.onerror = (event) => {
-        alert("No se pudo usar el micrófono. Verifica permisos de audio y conexión HTTPS. Error: " + event.error);
+        active = true;
+        els.voiceBtn.classList.add("listening");
+        els.voiceBtn.textContent = "⏹ Escuchando...";
       };
 
       recognition.onend = () => {
-        voiceBtn.classList.remove("recording");
-        voiceText.textContent = "Dictar";
+        active = false;
+        els.voiceBtn.classList.remove("listening");
+        els.voiceBtn.textContent = "🎤 Dictar";
       };
-    } else {
-      voiceBtn.style.display = "none";
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        els.searchInput.value = transcript;
+        renderResults();
+        showToast(`Buscando: "${transcript}"`);
+      };
+
+      recognition.onerror = () => {
+        showToast("No se pudo capturar el audio.");
+      };
     }
 
-    // Iniciar carga automática al abrir la app
-    loadCatalog(false);
+    // Eventos principales
+    els.tabCie10.addEventListener("click", () => setStandard("cie10"));
+    els.tabCie11.addEventListener("click", () => setStandard("cie11"));
+    els.searchInput.addEventListener("input", renderResults);
+    els.chapterFilter.addEventListener("change", renderResults);
+
+    els.clearSearchBtn.addEventListener("click", () => {
+      els.searchInput.value = "";
+      renderResults();
+      els.searchInput.focus();
+    });
+
+    els.resetFilterBtn.addEventListener("click", () => {
+      els.searchInput.value = "";
+      els.chapterFilter.value = "ALL";
+      renderResults();
+    });
+
+    els.clinicalNote.addEventListener("input", () => {
+      localStorage.setItem(STORAGE_KEYS.note, els.clinicalNote.value);
+    });
+
+    els.copyNoteBtn.addEventListener("click", () => {
+      if (!els.clinicalNote.value.trim()) {
+        showToast("La nota está vacía.");
+        return;
+      }
+      navigator.clipboard?.writeText(els.clinicalNote.value);
+      showToast("Nota clínica copiada al portapapeles.");
+    });
+
+    els.clearNoteBtn.addEventListener("click", () => {
+      els.clinicalNote.value = "";
+      localStorage.removeItem(STORAGE_KEYS.note);
+      showToast("Nota limpiada.");
+    });
+
+    // Modal de carga de catálogo
+    els.openCatalogBtn.addEventListener("click", () => {
+      els.catalogStandardSelect.value = currentStandard;
+      els.catalogModal.classList.add("open");
+    });
+
+    els.closeCatalogBtn.addEventListener("click", () => {
+      els.catalogModal.classList.remove("open");
+    });
+
+    els.catalogModal.addEventListener("click", (e) => {
+      if (e.target === els.catalogModal) els.catalogModal.classList.remove("open");
+    });
+
+    els.catalogFileInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const items = parseCatalogContent(String(reader.result || ""), file.name);
+          applyImportedCatalog(els.catalogStandardSelect.value, items);
+        } catch (err) {
+          showToast(err.message || "Error al leer el archivo.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    els.fetchUrlBtn.addEventListener("click", async () => {
+      const url = els.catalogUrlInput.value.trim();
+      if (!url) {
+        showToast("Ingresa una URL válida.");
+        return;
+      }
+      try {
+        showToast("Descargando catálogo...");
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`Error HTTP ${res.status}`);
+        const text = await res.text();
+        const items = parseCatalogContent(text, url);
+        applyImportedCatalog(els.catalogStandardSelect.value, items);
+      } catch (err) {
+        showToast("No se pudo cargar la URL (revisa CORS o el enlace).");
+      }
+    });
+
+    els.restoreDefaultBtn.addEventListener("click", () => {
+      const std = els.catalogStandardSelect.value;
+      localStorage.removeItem(STORAGE_KEYS[std]);
+      catalogs[std] = [...BASE_CATALOG[std]];
+      setStandard(std);
+      els.catalogModal.classList.remove("open");
+      showToast(`Catálogo base restaurado en ${std.toUpperCase()}.`);
+    });
+
+    // Inicialización
+    loadPersistedCatalogs();
+    populateChapterFilter();
+    renderResults();
+    initVoice();
   </script>
 </body>
 </html>
