@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>CIE-10 &amp; CIE-11 • Buscador Clínico</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --primary-light: #e8f1f8;
+      --accent: #0ea5e9;
+      --bg: #f4f7f9;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --whatsapp: #25D366;
+      --danger: #ef4444;
+      --cie10-badge: #0284c7;
+      --cie11-badge: #7c3aed;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    /* Encabezado con Logo */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary) 55%, #196db6);
+      color: white;
+      padding: 1.5rem 1rem 2.2rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      text-align: left;
+    }
+
+    .brand-logo {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 14px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .brand-logo svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      line-height: 1.2;
+    }
+
+    header p {
+      font-size: 0.88rem;
+      opacity: 0.92;
+      margin-top: 0.25rem;
+    }
+
+    .version-pill {
+      display: inline-block;
+      margin-top: 0.45rem;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1rem 1rem;
+    }
+
+    .search-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.08);
+      margin-top: -1.35rem;
+      border: 1px solid var(--border);
+    }
+
+    .search-box {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .search-input-wrapper {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    input[type="text"], textarea.notes-input {
+      width: 100%;
+      font-size: 0.98rem;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.2s;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    .search-input-wrapper input[type="text"] {
+      padding: 0.85rem 2.5rem 0.85rem 1rem;
+    }
+
+    input[type="text"]:focus, textarea.notes-input:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-clear {
+      position: absolute;
+      right: 10px;
+      background: #e2e8f0;
+      border: none;
+      color: var(--text-muted);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .btn-clear:hover {
+      background: #cbd5e1;
+      color: var(--text-main);
+    }
+
+    .btn-voice {
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-voice:hover { background: var(--primary-dark); }
+
+    .btn-voice.recording {
+      background: var(--danger);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+
+    .filters {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filter-btn {
+      padding: 0.4rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .btn-sync {
+      padding: 0.35rem 0.75rem;
+      border-radius: 20px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-sync:hover { background: #e2e8f0; }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid #f1f5f9;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .selection-panel {
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-top: 1.25rem;
+      display: none;
+    }
+
+    .selection-panel.visible { display: block; }
+
+    .selection-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .selection-header h2 {
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    .btn-mini-clear {
+      background: white;
+      border: 1px solid #93c5fd;
+      color: var(--primary);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-mini-clear:hover { background: #dbeafe; }
+
+    /* Campos de Paciente y Notas */
+    .clinical-meta-box {
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 0.75rem;
+      margin-bottom: 0.9rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+
+    .meta-field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .meta-field input[type="text"] {
+      padding: 0.55rem 0.75rem;
+      font-size: 0.92rem;
+      border-width: 1.5px;
+    }
+
+    textarea.notes-input {
+      padding: 0.55rem 0.75rem;
+      font-size: 0.92rem;
+      border-width: 1.5px;
+      min-height: 64px;
+      resize: vertical;
+    }
+
+    .print-meta-summary {
+      display: none;
+      margin-bottom: 1rem;
+      padding: 0.6rem 0.8rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #f8fafc;
+      font-size: 0.95rem;
+    }
+
+    .selected-items-list {
+      list-style: none;
+      margin-bottom: 1rem;
+    }
+
+    .selected-items-list li {
+      background: white;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      margin-bottom: 0.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      border: 1px solid #dbeafe;
+    }
+
+    .remove-item {
+      background: none;
+      border: none;
+      color: var(--danger);
+      cursor: pointer;
+      font-weight: bold;
+      padding: 0 0.4rem;
+    }
+
+    .action-bar {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      padding: 0.6rem 0.95rem;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: white;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn-action:hover { opacity: 0.92; }
+    .btn-action:active { transform: scale(0.98); }
+    .btn-copy { background-color: #0284c7; }
+    .btn-wa { background-color: var(--whatsapp); }
+    .btn-email { background-color: #3b82f6; }
+    .btn-csv { background-color: #0f766e; }
+    .btn-txt { background-color: #4f46e5; }
+    .btn-print { background-color: #475569; }
+    .btn-clear-all { background-color: transparent; color: var(--danger); border: 1px solid var(--danger); }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .code-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .code-card:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      border-color: #94a3b8;
+    }
+
+    .code-info { flex: 1; }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      color: white;
+      text-transform: uppercase;
+    }
+
+    .badge.cie10 { background-color: var(--cie10-badge); }
+    .badge.cie11 { background-color: var(--cie11-badge); }
+
+    .code-number {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--primary);
+      font-family: monospace;
+    }
+
+    .code-category {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .code-title {
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .btn-small {
+      padding: 0.4rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-main);
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .btn-small:hover { background: #e2e8f0; }
+
+    .btn-small.add {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: #bfdbfe;
+    }
+
+    @media print {
+      body { background: white; padding: 0; }
+      header, .search-card, .results-grid, .action-bar, .remove-item, .clinical-meta-box, .btn-mini-clear {
+        display: none !important;
+      }
+      .selection-panel {
+        display: block !important;
+        background: white;
+        border: none;
+        padding: 0;
+        margin: 0;
+      }
+      .selection-header h2 {
+        font-size: 1.4rem;
+        border-bottom: 2px solid #000;
+        padding-bottom: 0.5rem;
+        margin-bottom: 0.8rem;
+        color: #000;
+      }
+      .print-meta-summary.has-content {
+        display: block !important;
+        background: white;
+        border: 1px solid #999;
+      }
+      .selected-items-list li {
+        border: none;
+        border-bottom: 1px solid #ccc;
+        border-radius: 0;
+        padding: 0.75rem 0;
+        font-size: 1.05rem;
+      }
+      .print-footer {
+        display: block !important;
+        margin-top: 2rem;
+        font-size: 0.85rem;
+        color: #555;
+      }
+    }
+
+    .print-footer { display: none; }
+
+    @media (max-width: 600px) {
+      .header-inner { justify-content: flex-start; }
+      header h1 { font-size: 1.25rem; }
+      .code-card { flex-direction: column; }
+      .card-actions { flex-direction: row; width: 100%; }
+      .btn-small { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <!-- Logo SVG Clínico -->
+      <div class="brand-logo" aria-label="Logo CIE Clínico">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="56" height="56" rx="14" fill="#ffffff" fill-opacity="0.12"/>
+          <path d="M27 16H37V27H48V37H37V48H27V37H16V27H27V16Z" fill="#ffffff"/>
+          <circle cx="46" cy="18" r="7" fill="#38bdf8"/>
+          <path d="M43.5 18L45.3 19.8L48.8 16.3" stroke="#093256" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Clasificación Internacional de Enfermedades</h1>
+        <p>Consulta rápida CIE-10 y CIE-11 • Dictado por voz, impresión y envío</p>
+        <span class="version-pill" id="appVersionBadge">Versión 1.2.0</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="search-card">
+      <div class="search-box">
+        <div class="search-input-wrapper">
+          <input type="text" id="searchInput" placeholder="Buscar por código (ej. O80, JA63.2) o enfermedad..." autocomplete="off">
+          <button class="btn-clear" id="clearBtn" title="Limpiar búsqueda">✖</button>
+        </div>
+        <button class="btn-voice" id="voiceBtn" title="Buscar por voz">
+          <span>🎤</span> <span id="voiceText">Dictar</span>
+        </button>
+      </div>
+
+      <div class="filters">
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="ALL">Todos</button>
+          <button class="filter-btn" data-filter="CIE-10">CIE-10</button>
+          <button class="filter-btn" data-filter="CIE-11">CIE-11</button>
+          <button class="btn-sync" id="syncBtn" title="Forzar actualización desde GitHub / fuente externa">🔄 Actualizar ahora</button>
+        </div>
+        <div id="resultsCount">Cargando catálogo...</div>
+      </div>
+
+      <div class="status-bar">
+        <span id="sourceInfo">Verificando versión...</span>
+        <span>Tip: escribe o dicta el código o diagnóstico</span>
+      </div>
+    </div>
+
+    <div class="selection-panel" id="selectionPanel">
+      <div class="selection-header">
+        <h2>📋 Diagnósticos Seleccionados (<span id="selectedCount">0</span>)</h2>
+        <button class="btn-mini-clear" id="clearMetaBtn" type="button">🧹 Limpiar paciente/notas</button>
+      </div>
+
+      <!-- Campos opcionales de paciente y notas clínicas -->
+      <div class="clinical-meta-box">
+        <div class="meta-field">
+          <label for="patientName">Paciente (opcional)</label>
+          <input type="text" id="patientName" placeholder="Nombre completo del paciente o folio...">
+        </div>
+        <div class="meta-field">
+          <label for="clinicalNotes">Notas clínicas / observaciones (opcional)</label>
+          <textarea class="notes-input" id="clinicalNotes" placeholder="Indicaciones, evolución, hallazgos o comentarios adicionales..."></textarea>
+        </div>
+      </div>
+
+      <!-- Resumen visible solo al imprimir si hay datos -->
+      <div class="print-meta-summary" id="printMetaSummary"></div>
+
+      <ul class="selected-items-list" id="selectedList"></ul>
+
+      <div class="action-bar">
+        <button class="btn-action btn-copy" id="copyBtn">📋 Copiar</button>
+        <button class="btn-action btn-wa" id="shareWaBtn">📱 WhatsApp</button>
+        <button class="btn-action btn-email" id="shareEmailBtn">✉️ Email</button>
+        <button class="btn-action btn-csv" id="exportCsvBtn">📊 Exportar CSV</button>
+        <button class="btn-action btn-txt" id="exportTxtBtn">📄 Exportar TXT</button>
+        <button class="btn-action btn-print" id="printBtn">🖨️ Imprimir</button>
+        <button class="btn-action btn-clear-all" id="clearSelectionBtn">🗑️ Vaciar</button>
+      </div>
+      <div class="print-footer" id="printDate"></div>
+    </div>
+
+    <div class="results-grid" id="resultsContainer"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN Y CONTROL DE VERSIONES (ACTUALIZACIÓN AUTOMÁTICA)
+    // =========================================================================
+    const CONFIG = {
+      APP_VERSION: "1.2.0",
+      GOOGLE_SHEET_CSV_URL: "",
+      EXTERNAL_JSON_URL: "./cie-data.json",
+      CACHE_PREFIX: "cie_catalog_v_"
+    };
+
+    document.getElementById("appVersionBadge").textContent = `Versión ${CONFIG.APP_VERSION}`;
+
+    const fallbackDatabase = [
+      { version: "CIE-10", code: "O80.0", category: "Embarazo y parto", title: "Parto único espontáneo, presentación cefálica de vértice" },
+      { version: "CIE-10", code: "O82.0", category: "Embarazo y parto", title: "Parto por cesárea electiva" },
+      { version: "CIE-10", code: "O24.4", category: "Embarazo y parto", title: "Diabetes mellitus que se origina con el embarazo (gestacional)" },
+      { version: "CIE-10", code: "O14.9", category: "Embarazo y parto", title: "Preeclampsia, no especificada" },
+      { version: "CIE-10", code: "N80.0", category: "Sistema genitourinario", title: "Endometriosis del útero (Adenomiosis)" },
+      { version: "CIE-10", code: "D25.9", category: "Neoplasias", title: "Leiomioma del útero, sin otra especificación (Miomatosis uterina)" },
+      { version: "CIE-10", code: "E28.2", category: "Sistema endocrino", title: "Síndrome de ovario poliquístico (SOP)" },
+      { version: "CIE-10", code: "I10", category: "Sistema circulatorio", title: "Hipertensión esencial (primaria)" },
+      { version: "CIE-10", code: "E11.9", category: "Sistema endocrino", title: "Diabetes mellitus tipo 2, sin mención de complicación" },
+      { version: "CIE-11", code: "JB20.0", category: "Embarazo o parto", title: "Parto único espontáneo" },
+      { version: "CIE-11", code: "JB22.0", category: "Embarazo o parto", title: "Parto por cesárea electiva" },
+      { version: "CIE-11", code: "JA63.2", category: "Embarazo o parto", title: "Diabetes mellitus gestacional" },
+      { version: "CIE-11", code: "JA24.Z", category: "Embarazo o parto", title: "Preeclampsia, sin especificación" },
+      { version: "CIE-11", code: "GA10.B", category: "Sistema genitourinario", title: "Endometriosis del útero" },
+      { version: "CIE-11", code: "2E86.0", category: "Neoplasias", title: "Leiomioma del útero" },
+      { version: "CIE-11", code: "5A80.1", category: "Sistema endocrino", title: "Síndrome del ovario poliquístico" },
+      { version: "CIE-11", code: "BA00.Z", category: "Sistema circulatorio", title: "Hipertensión esencial, sin especificación" },
+      { version: "CIE-11", code: "5A11", category: "Sistema endocrino", title: "Diabetes mellitus tipo 2" }
+    ];
+
+    let cieDatabase = [...fallbackDatabase];
+    let currentFilter = "ALL";
+    let selectedCodes = [];
+
+    const searchInput = document.getElementById("searchInput");
+    const clearBtn = document.getElementById("clearBtn");
+    const voiceBtn = document.getElementById("voiceBtn");
+    const voiceText = document.getElementById("voiceText");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const syncBtn = document.getElementById("syncBtn");
+    const resultsContainer = document.getElementById("resultsContainer");
+    const resultsCount = document.getElementById("resultsCount");
+    const sourceInfo = document.getElementById("sourceInfo");
+
+    const selectionPanel = document.getElementById("selectionPanel");
+    const selectedList = document.getElementById("selectedList");
+    const selectedCount = document.getElementById("selectedCount");
+    const patientNameInput = document.getElementById("patientName");
+    const clinicalNotesInput = document.getElementById("clinicalNotes");
+    const clearMetaBtn = document.getElementById("clearMetaBtn");
+    const printMetaSummary = document.getElementById("printMetaSummary");
+    const copyBtn = document.getElementById("copyBtn");
+
+    function getClinicalMeta() {
+      return {
+        patient: patientNameInput.value.trim(),
+        notes: clinicalNotesInput.value.trim()
+      };
+    }
+
+    function syncPrintMetaSummary() {
+      const { patient, notes } = getClinicalMeta();
+      const parts = [];
+      if (patient) parts.push(`<div><strong>Paciente:</strong> ${escapeHtml(patient)}</div>`);
+      if (notes) parts.push(`<div style="margin-top:0.35rem;"><strong>Notas clínicas:</strong> ${escapeHtml(notes).replace(/\n/g, "<br>")}</div>`);
+
+      if (parts.length > 0) {
+        printMetaSummary.innerHTML = parts.join("");
+        printMetaSummary.classList.add("has-content");
+      } else {
+        printMetaSummary.innerHTML = "";
+        printMetaSummary.classList.remove("has-content");
+      }
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    patientNameInput.addEventListener("input", syncPrintMetaSummary);
+    clinicalNotesInput.addEventListener("input", syncPrintMetaSummary);
+
+    clearMetaBtn.addEventListener("click", () => {
+      patientNameInput.value = "";
+      clinicalNotesInput.value = "";
+      syncPrintMetaSummary();
+    });
+
+    // =========================================================================
+    // LIMPIEZA DE CACHÉ DE VERSIONES ANTERIORES
+    // =========================================================================
+    function clearOldVersionCaches() {
+      const currentKey = CONFIG.CACHE_PREFIX + CONFIG.APP_VERSION;
+      Object.keys(localStorage).forEach(key => {
+        if (key.startsWith(CONFIG.CACHE_PREFIX) && key !== currentKey) {
+          localStorage.removeItem(key);
+        }
+      });
+    }
+
+    function withCacheBuster(url) {
+      const sep = url.includes("?") ? "&" : "?";
+      return `${url}${sep}v=${encodeURIComponent(CONFIG.APP_VERSION)}&t=${Date.now()}`;
+    }
+
+    // =========================================================================
+    // PARSER CSV Y NORMALIZACIÓN
+    // =========================================================================
+    function parseCSV(csvText) {
+      const rows = [];
+      let row = [];
+      let current = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < csvText.length; i++) {
+        const char = csvText[i];
+        const nextChar = csvText[i + 1];
+
+        if (char === '"') {
+          if (inQuotes && nextChar === '"') {
+            current += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (char === "," && !inQuotes) {
+          row.push(current.trim());
+          current = "";
+        } else if ((char === "\n" || char === "\r") && !inQuotes) {
+          if (char === "\r" && nextChar === "\n") i++;
+          row.push(current.trim());
+          if (row.some(cell => cell.length > 0)) rows.push(row);
+          row = [];
+          current = "";
+        } else {
+          current += char;
+        }
+      }
+      if (current.length > 0 || row.length > 0) {
+        row.push(current.trim());
+        if (row.some(cell => cell.length > 0)) rows.push(row);
+      }
+
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => h.toLowerCase().trim());
+
+      return rows.slice(1).map(cols => {
+        const obj = {};
+        headers.forEach((h, idx) => { obj[h] = cols[idx] || ""; });
+        return normalizeRecord(obj);
+      }).filter(Boolean);
+    }
+
+    function normalizeRecord(raw) {
+      const versionRaw = (raw.version || raw.cie || raw.tipo || "").toUpperCase();
+      const version = versionRaw.includes("11") ? "CIE-11" : "CIE-10";
+      const code = (raw.code || raw.codigo || raw.clave || "").trim();
+      const title = (raw.title || raw.descripcion || raw.enfermedad || raw.nombre || "").trim();
+      const category = (raw.category || raw.categoria || raw.capitulo || "General").trim();
+
+      if (!code || !title) return null;
+      return { version, code, category, title };
+    }
+
+    // =========================================================================
+    // CARGA AUTOMÁTICA CON SINCRONIZACIÓN DE VERSIÓN EN GITHUB
+    // =========================================================================
+    async function loadCatalog(forceRemote = false) {
+      clearOldVersionCaches();
+      const cacheKey = CONFIG.CACHE_PREFIX + CONFIG.APP_VERSION;
+
+      if (!forceRemote) {
+        const cachedRaw = localStorage.getItem(cacheKey);
+        if (cachedRaw) {
+          try {
+            const parsed = JSON.parse(cachedRaw);
+            if (Array.isArray(parsed.data) && parsed.data.length > 0) {
+              cieDatabase = parsed.data;
+              sourceInfo.textContent = `Fuente: ${parsed.sourceLabel} (v${CONFIG.APP_VERSION})`;
+              renderResults();
+            }
+          } catch (_) {}
+        }
+      }
+
+      try {
+        if (CONFIG.GOOGLE_SHEET_CSV_URL) {
+          sourceInfo.textContent = "Sincronizando con Google Sheets...";
+          const res = await fetch(withCacheBuster(CONFIG.GOOGLE_SHEET_CSV_URL), { cache: "no-store" });
+          if (!res.ok) throw new Error("Error al leer CSV");
+          const csvText = await res.text();
+          const data = parseCSV(csvText);
+          if (data.length > 0) {
+            cieDatabase = data;
+            localStorage.setItem(cacheKey, JSON.stringify({ data, sourceLabel: "Google Sheets" }));
+            sourceInfo.textContent = `Fuente: Google Sheets (v${CONFIG.APP_VERSION})`;
+            renderResults();
+            return;
+          }
+        }
+
+        if (CONFIG.EXTERNAL_JSON_URL) {
+          sourceInfo.textContent = "Sincronizando con GitHub...";
+          const res = await fetch(withCacheBuster(CONFIG.EXTERNAL_JSON_URL), { cache: "no-store" });
+          if (!res.ok) throw new Error("Error al leer JSON");
+          const json = await res.json();
+          const data = (Array.isArray(json) ? json : []).map(normalizeRecord).filter(Boolean);
+          if (data.length > 0) {
+            cieDatabase = data;
+            localStorage.setItem(cacheKey, JSON.stringify({ data, sourceLabel: "GitHub (cie-data.json)" }));
+            sourceInfo.textContent = `Fuente: GitHub cie-data.json (v${CONFIG.APP_VERSION})`;
+            renderResults();
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn("Usando catálogo interno de respaldo:", err);
+      }
+
+      if (!localStorage.getItem(cacheKey)) {
+        cieDatabase = [...fallbackDatabase];
+        sourceInfo.textContent = `Fuente: Base interna (v${CONFIG.APP_VERSION})`;
+        renderResults();
+      }
+    }
+
+    // =========================================================================
+    // BÚSQUEDA Y RENDERIZADO
+    // =========================================================================
+    function normalizeText(text) {
+      return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function renderResults() {
+      const query = normalizeText(searchInput.value.trim());
+      clearBtn.style.display = query.length > 0 ? "flex" : "none";
+
+      const filtered = cieDatabase.filter(item => {
+        const matchesVersion = currentFilter === "ALL" || item.version === currentFilter;
+        const matchesQuery =
+          normalizeText(item.code).includes(query) ||
+          normalizeText(item.title).includes(query) ||
+          normalizeText(item.category).includes(query);
+        return matchesVersion && matchesQuery;
+      });
+
+      resultsCount.textContent = `${filtered.length} resultado(s) de ${cieDatabase.length}`;
+      resultsContainer.innerHTML = "";
+
+      if (filtered.length === 0) {
+        resultsContainer.innerHTML = `
+          <div style="text-align:center; padding: 2rem; color: var(--text-muted); background: white; border-radius: 10px; border: 1px solid var(--border);">
+            No se encontraron diagnósticos que coincidan con "<strong>${searchInput.value}</strong>".
+          </div>`;
+        return;
+      }
+
+      filtered.slice(0, 200).forEach(item => {
+        const badgeClass = item.version === "CIE-10" ? "cie10" : "cie11";
+        const isSelected = selectedCodes.some(s => s.code === item.code && s.version === item.version);
+
+        const card = document.createElement("div");
+        card.className = "code-card";
+        card.innerHTML = `
+          <div class="code-info">
+            <div class="code-header">
+              <span class="badge ${badgeClass}">${item.version}</span>
+              <span class="code-number">${item.code}</span>
+              <span class="code-category">• ${item.category}</span>
+            </div>
+            <div class="code-title">${item.title}</div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-small add" onclick="toggleSelect('${item.version}', '${item.code}')">
+              ${isSelected ? "✓ Seleccionado" : "+ Seleccionar"}
+            </button>
+            <button class="btn-small" onclick="sendSingleWhatsApp('${item.version}', '${item.code}', '${item.title.replace(/'/g, "\\'")}')">
+              📱 WhatsApp
+            </button>
+          </div>
+        `;
+        resultsContainer.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // SELECCIÓN, COPIADO, WHATSAPP, EMAIL, EXPORTACIÓN E IMPRESIÓN
+    // =========================================================================
+    window.toggleSelect = function(version, code) {
+      const index = selectedCodes.findIndex(item => item.version === version && item.code === code);
+      if (index > -1) {
+        selectedCodes.splice(index, 1);
+      } else {
+        const found = cieDatabase.find(item => item.version === version && item.code === code);
+        if (found) selectedCodes.push(found);
+      }
+      updateSelectionUI();
+      renderResults();
+    };
+
+    function updateSelectionUI() {
+      selectedCount.textContent = selectedCodes.length;
+      if (selectedCodes.length === 0) {
+        selectionPanel.classList.remove("visible");
+        return;
+      }
+
+      selectionPanel.classList.add("visible");
+      syncPrintMetaSummary();
+      selectedList.innerHTML = "";
+      selectedCodes.forEach((item, idx) => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <span><strong>[${item.version}] ${item.code}</strong> - ${item.title}</span>
+          <button class="remove-item" onclick="removeSelected(${idx})" title="Quitar">✖</button>
+        `;
+        selectedList.appendChild(li);
+      });
+    }
+
+    window.removeSelected = function(index) {
+      selectedCodes.splice(index, 1);
+      updateSelectionUI();
+      renderResults();
+    };
+
+    function formatPlainText() {
+      const now = new Date().toLocaleString("es-MX");
+      const { patient, notes } = getClinicalMeta();
+      let text = `Códigos Diagnósticos (CIE-10 / CIE-11)\nFecha: ${now}\n`;
+      if (patient) text += `Paciente: ${patient}\n`;
+      if (notes) text += `Notas clínicas: ${notes}\n`;
+      text += `\n`;
+      selectedCodes.forEach(item => {
+        text += `[${item.version}] ${item.code} - ${item.title} (${item.category})\n`;
+      });
+      return text.trim();
+    }
+
+    function formatWhatsAppText() {
+      const { patient, notes } = getClinicalMeta();
+      let text = "*Códigos Diagnósticos (CIE):*\n";
+      if (patient) text += `*Paciente:* ${patient}\n`;
+      if (notes) text += `*Notas:* ${notes}\n`;
+      text += `\n`;
+      selectedCodes.forEach(item => {
+        text += `• *[${item.version}] ${item.code}:* ${item.title}\n`;
+      });
+      return text.trim();
+    }
+
+    function triggerDownload(content, filename, mimeType) {
+      const blob = new Blob(["\uFEFF" + content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function escapeCsvField(value) {
+      const str = String(value ?? "");
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+
+    copyBtn.addEventListener("click", async () => {
+      if (selectedCodes.length === 0) return;
+      const text = formatPlainText();
+      let copied = false;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch (_) {}
+      }
+
+      if (!copied) {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
+        copied = true;
+      }
+
+      if (copied) {
+        const prev = copyBtn.textContent;
+        copyBtn.textContent = "✓ Copiado";
+        setTimeout(() => { copyBtn.textContent = prev; }, 1600);
+      }
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      if (selectedCodes.length === 0) return;
+      const { patient, notes } = getClinicalMeta();
+      const headers = ["patient", "notes", "version", "code", "category", "title"];
+      const lines = [
+        headers.join(","),
+        ...selectedCodes.map(item =>
+          [patient, notes, item.version, item.code, item.category, item.title].map(escapeCsvField).join(",")
+        )
+      ];
+      triggerDownload(lines.join("\n"), "codigos-cie-seleccionados.csv", "text/csv;charset=utf-8;");
+    });
+
+    document.getElementById("exportTxtBtn").addEventListener("click", () => {
+      if (selectedCodes.length === 0) return;
+      triggerDownload(formatPlainText(), "codigos-cie-seleccionados.txt", "text/plain;charset=utf-8;");
+    });
+
+    window.sendSingleWhatsApp = function(version, code, title) {
+      const { patient, notes } = getClinicalMeta();
+      let text = `*Diagnóstico Médico:*\n`;
+      if (patient) text += `*Paciente:* ${patient}\n`;
+      text += `• *[${version}] ${code}:* ${title}\n`;
+      if (notes) text += `*Notas:* ${notes}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text.trim())}`, "_blank");
+    };
+
+    document.getElementById("shareWaBtn").addEventListener("click", () => {
+      window.open(`https://wa.me/?text=${encodeURIComponent(formatWhatsAppText())}`, "_blank");
+    });
+
+    document.getElementById("shareEmailBtn").addEventListener("click", () => {
+      const { patient } = getClinicalMeta();
+      const subject = patient
+        ? `Códigos Diagnósticos CIE-10 / CIE-11 - ${patient}`
+        : "Códigos Diagnósticos CIE-10 / CIE-11";
+      const body = formatPlainText();
+      window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => {
+      syncPrintMetaSummary();
+      const now = new Date();
+      document.getElementById("printDate").textContent = `Documento generado el ${now.toLocaleDateString('es-MX')} a las ${now.toLocaleTimeString('es-MX')}`;
+      window.print();
+    });
+
+    document.getElementById("clearSelectionBtn").addEventListener("click", () => {
+      selectedCodes = [];
+      updateSelectionUI();
+      renderResults();
+    });
+
+    // =========================================================================
+    // EVENTOS DE BÚSQUEDA, FILTROS Y DICTADO POR VOZ
+    // =========================================================================
+    searchInput.addEventListener("input", renderResults);
+
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      searchInput.focus();
+      renderResults();
+    });
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderResults();
+      });
+    });
+
+    syncBtn.addEventListener("click", () => loadCatalog(true));
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (SpeechRecognition) {
+      const recognition = new SpeechRecognition();
+      recognition.lang = "es-MX";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      voiceBtn.addEventListener("click", () => {
+        if (voiceBtn.classList.contains("recording")) {
+          recognition.stop();
+        } else {
+          try {
+            recognition.start();
+          } catch (e) {
+            console.error("Error al iniciar micrófono:", e);
+          }
+        }
+      });
+
+      recognition.onstart = () => {
+        voiceBtn.classList.add("recording");
+        voiceText.textContent = "Escuchando...";
+      };
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript.replace(/\.$/, "");
+        searchInput.value = transcript;
+        renderResults();
+      };
+
+      recognition.onerror = (event) => {
+        alert("No se pudo usar el micrófono. Verifica permisos de audio y conexión HTTPS. Error: " + event.error);
+      };
+
+      recognition.onend = () => {
+        voiceBtn.classList.remove("recording");
+        voiceText.textContent = "Dictar";
+      };
+    } else {
+      voiceBtn.style.display = "none";
+    }
+
+    // Iniciar carga automática al abrir la app
+    loadCatalog(false);
+  </script>
+</body>
+</html>

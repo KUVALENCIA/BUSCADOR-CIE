@@ -1,0 +1,110 @@
+[
+  {
+    "version": "CIE-10",
+    "code": "O80.0",
+    "category": "Embarazo y parto",
+    "title": "Parto único espontáneo, presentación cefálica de vértice"
+  },
+  {
+    "version": "CIE-10",
+    "code": "O82.0",
+    "category": "Embarazo y parto",
+    "title": "Parto por cesárea electiva"
+  },
+  {
+    "version": "CIE-10",
+    "code": "O24.4",
+    "category": "Embarazo y parto",
+    "title": "Diabetes mellitus que se origina con el embarazo (gestacional)"
+  },
+  {
+    "version": "CIE-10",
+    "code": "O14.9",
+    "category": "Embarazo y parto",
+    "title": "Preeclampsia, no especificada"
+  },
+  {
+    "version": "CIE-10",
+    "code": "N80.0",
+    "category": "Sistema genitourinario",
+    "title": "Endometriosis del útero (Adenomiosis)"
+  },
+  {
+    "version": "CIE-10",
+    "code": "D25.9",
+    "category": "Neoplasias",
+    "title": "Leiomioma del útero, sin otra especificación (Miomatosis uterina)"
+  },
+  {
+    "version": "CIE-10",
+    "code": "E28.2",
+    "category": "Sistema endocrino",
+    "title": "Síndrome de ovario poliquístico (SOP)"
+  },
+  {
+    "version": "CIE-10",
+    "code": "I10",
+    "category": "Sistema circulatorio",
+    "title": "Hipertensión esencial (primaria)"
+  },
+  {
+    "version": "CIE-10",
+    "code": "E11.9",
+    "category": "Sistema endocrino",
+    "title": "Diabetes mellitus tipo 2, sin mención de complicación"
+  },
+  {
+    "version": "CIE-11",
+    "code": "JB20.0",
+    "category": "Embarazo o parto",
+    "title": "Parto único espontáneo"
+  },
+  {
+    "version": "CIE-11",
+    "code": "JB22.0",
+    "category": "Embarazo o parto",
+    "title": "Parto por cesárea electiva"
+  },
+  {
+    "version": "CIE-11",
+    "code": "JA63.2",
+    "category": "Embarazo o parto",
+    "title": "Diabetes mellitus gestacional"
+  },
+  {
+    "version": "CIE-11",
+    "code": "JA24.Z",
+    "category": "Embarazo o parto",
+    "title": "Preeclampsia, sin especificación"
+  },
+  {
+    "version": "CIE-11",
+    "code": "GA10.B",
+    "category": "Sistema genitourinario",
+    "title": "Endometriosis del útero"
+  },
+  {
+    "version": "CIE-11",
+    "code": "2E86.0",
+    "category": "Neoplasias",
+    "title": "Leiomioma del útero"
+  },
+  {
+    "version": "CIE-11",
+    "code": "5A80.1",
+    "category": "Sistema endocrino",
+    "title": "Síndrome del ovario poliquístico"
+  },
+  {
+    "version": "CIE-11",
+    "code": "BA00.Z",
+    "category": "Sistema circulatorio",
+    "title": "Hipertensión esencial, sin especificación"
+  },
+  {
+    "version": "CIE-11",
+    "code": "5A11",
+    "category": "Sistema endocrino",
+    "title": "Diabetes mellitus tipo 2"
+  }
+]
