@@ -1,7 +1,7 @@
 {
   "name": "CIE-10 & CIE-11 Clínico",
   "short_name": "CIE Clínico",
-  "description": "Buscador clínico CIE-10 y CIE-11 con dictado por voz, IndexedDB y nota diagnóstica.",
+  "description": "Buscador clínico CIE-10 y CIE-11 con dictado por voz, IndexedDB, auto-carga JSON/CSV y nota diagnóstica.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

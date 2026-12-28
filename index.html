@@ -154,7 +154,7 @@
         <img src="./icon.svg" alt="Logo CIE-10 y CIE-11" class="brand-logo" />
         <div>
           <div class="brand-title">CIE-10 &amp; CIE-11 Clínico</div>
-          <div class="brand-subtitle">PWA instalable · IndexedDB · Dictado por voz · v<span id="appVersionLabel">1.1.0</span></div>
+          <div class="brand-subtitle">PWA instalable · IndexedDB · Auto-carga JSON/CSV · v<span id="appVersionLabel">1.2.0</span></div>
         </div>
       </div>
 
@@ -247,7 +247,7 @@
             <button id="fetchUrlBtn" class="btn btn-primary" type="button">Guardar</button>
           </div>
         </div>
-        <div class="help-box">En iPhone/iPad (Safari), usa <strong>Compartir → Agregar a pantalla de inicio</strong>. En Android, Windows y macOS puedes usar el botón <strong>Instalar App</strong>.</div>
+        <div class="help-box">Al iniciar, la app revisa <strong>IndexedDB</strong> y sincroniza automáticamente desde <code>./cie10.json</code>, <code>./cie11.json</code> o <code>./codes.json</code> si están en la misma carpeta de tu repositorio. En iPhone/iPad (Safari), usa <strong>Compartir → Agregar a pantalla de inicio</strong>.</div>
         <button id="restoreDefaultBtn" class="btn btn-xs" type="button">Restaurar catálogo base</button>
       </div>
     </div>
@@ -256,7 +256,7 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const APP_VERSION = "1.1.0";
+    const APP_VERSION = "1.2.0";
     const BASE_CATALOG = {
       cie10: [
         { code: "E10.9", title: "Diabetes mellitus insulinodependiente, sin mención de complicación", chapter: "Cap. IV - Metabólicas" },
@@ -301,28 +301,111 @@
     const norm = (s) => (s || "").toString().normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
     const esc = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 
+    function normalizeEntry(code, rawVal, fallbackChapter = "General") {
+      if (rawVal && typeof rawVal === "object") {
+        const c = String(code || rawVal.code || rawVal.codigo || rawVal.clave || rawVal.id || "").trim();
+        const title = String(
+          rawVal.title || rawVal.description || rawVal.descripcion || rawVal.nombre || rawVal.name || ""
+        ).trim();
+        const chapter = String(
+          rawVal.chapter || rawVal.capitulo || rawVal.grupo || rawVal.category || fallbackChapter
+        ).trim() || fallbackChapter;
+        return c && title ? { code: c, title, chapter } : null;
+      }
+      const c = String(code || "").trim();
+      const title = String(rawVal || "").trim();
+      return c && title ? { code: c, title, chapter: fallbackChapter } : null;
+    }
+
     function parseCatalog(text, name = "") {
       const t = text.trim();
+      if (!t) return [];
+
       if (t.startsWith("[") || t.startsWith("{") || name.toLowerCase().endsWith(".json")) {
-        const d = JSON.parse(t);
-        const arr = Array.isArray(d) ? d : (d.codes || d.items || d.data || []);
-        return arr.map((x) => ({
-          code: String(x.code || x.codigo || x.clave || "").trim(),
-          title: String(x.title || x.description || x.descripcion || x.nombre || "").trim(),
-          chapter: String(x.chapter || x.capitulo || x.grupo || "General").trim()
-        })).filter((x) => x.code && x.title);
+        const parsed = JSON.parse(t);
+
+        if (parsed && !Array.isArray(parsed) && (parsed.cie10 || parsed.cie11)) {
+          const toList = (src) => {
+            if (Array.isArray(src)) return src.map((x) => normalizeEntry("", x)).filter(Boolean);
+            if (src && typeof src === "object") {
+              return Object.entries(src).map(([k, v]) => normalizeEntry(k, v)).filter(Boolean);
+            }
+            return [];
+          };
+          return {
+            cie10: toList(parsed.cie10),
+            cie11: toList(parsed.cie11)
+          };
+        }
+
+        const arr = Array.isArray(parsed)
+          ? parsed
+          : (parsed.codes || parsed.items || parsed.data || null);
+
+        if (Array.isArray(arr)) {
+          return arr.map((x) => normalizeEntry("", x)).filter(Boolean);
+        }
+
+        if (parsed && typeof parsed === "object") {
+          return Object.entries(parsed).map(([k, v]) => normalizeEntry(k, v)).filter(Boolean);
+        }
+        return [];
       }
+
       const lines = t.split(/?
 /).filter(Boolean);
       const delim = lines[0].includes(";") && !lines[0].includes(",") ? ";" : ",";
       const headers = lines[0].split(delim).map((h) => norm(h.replace(/"/g, "")));
-      const ci = Math.max(0, headers.findIndex((h) => ["code","codigo","clave"].includes(h)));
-      const ti = Math.max(1, headers.findIndex((h) => ["title","description","descripcion","nombre"].includes(h)));
-      const hi = headers.findIndex((h) => ["chapter","capitulo","grupo"].includes(h));
-      return lines.slice(1).map((line) => {
-        const c = line.split(delim).map((v) => v.replace(/^"|"$/g, "").trim());
-        return { code: c[ci] || "", title: c[ti] || "", chapter: hi >= 0 ? (c[hi] || "General") : "General" };
-      }).filter((x) => x.code && x.title);
+      const ci = Math.max(0, headers.findIndex((h) => ["code", "codigo", "clave", "id"].includes(h)));
+      const ti = Math.max(1, headers.findIndex((h) => ["title", "description", "descripcion", "nombre"].includes(h)));
+      const hi = headers.findIndex((h) => ["chapter", "capitulo", "grupo"].includes(h));
+
+      return lines.slice(1)
+        .map((line) => {
+          const c = line.split(delim).map((v) => v.replace(/^"|"$/g, "").trim());
+          return normalizeEntry(c[ci], c[ti], hi >= 0 ? (c[hi] || "General") : "General");
+        })
+        .filter(Boolean);
+    }
+
+    async function fetchJsonIfExists(url) {
+      const sep = url.includes("?") ? "&" : "?";
+      const res = await fetch(`${url}${sep}t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.text();
+    }
+
+    async function applyCatalog(std, items, src) {
+      catalogs[std] = items;
+      await idbSet(std, items).catch(() => {});
+      localStorage.setItem(std === "cie10" ? META.src10 : META.src11, src);
+      if (currentStandard === std) {
+        populateChapters();
+        render();
+      }
+    }
+
+    async function importParsed(defaultStd, parsed, sourceLabel) {
+      if (parsed && !Array.isArray(parsed) && (parsed.cie10 || parsed.cie11)) {
+        let total = 0;
+        if (parsed.cie10?.length) { await applyCatalog("cie10", parsed.cie10, sourceLabel); total += parsed.cie10.length; }
+        if (parsed.cie11?.length) { await applyCatalog("cie11", parsed.cie11, sourceLabel); total += parsed.cie11.length; }
+        if (total) {
+          populateChapters(); render();
+          $("catalogModal").classList.remove("open");
+          toast(`${total.toLocaleString("es-MX")} códigos cargados`);
+        }
+        return;
+      }
+      if (Array.isArray(parsed) && parsed.length) {
+        await applyCatalog(defaultStd, parsed, sourceLabel);
+        currentStandard = defaultStd;
+        $("tabCie10").classList.toggle("active", defaultStd === "cie10");
+        $("tabCie11").classList.toggle("active", defaultStd === "cie11");
+        populateChapters(); render();
+        $("catalogModal").classList.remove("open");
+        toast(`${parsed.length.toLocaleString("es-MX")} códigos guardados (${defaultStd.toUpperCase()})`);
+      }
     }
 
     function populateChapters() {
@@ -370,18 +453,6 @@ ${line}` : line;
       toast(`Agregado ${code}`);
     };
 
-    async function applyCatalog(std, items, src) {
-      catalogs[std] = items;
-      await idbSet(std, items).catch(() => {});
-      localStorage.setItem(std === "cie10" ? META.src10 : META.src11, src);
-      currentStandard = std;
-      $("tabCie10").classList.toggle("active", std === "cie10");
-      $("tabCie11").classList.toggle("active", std === "cie11");
-      populateChapters(); render();
-      $("catalogModal").classList.remove("open");
-      toast(`${items.length.toLocaleString("es-MX")} códigos guardados (${std.toUpperCase()})`);
-    }
-
     function buildShareText() {
       const p = $("patientName").value.trim();
       return `${p ? `Paciente: ${p}
@@ -412,18 +483,21 @@ ${line}` : line;
     $("catalogFileInput").onchange = (e) => {
       const f = e.target.files?.[0]; if (!f) return;
       const r = new FileReader();
-      r.onload = () => applyCatalog($("catalogStandardSelect").value, parseCatalog(String(r.result || ""), f.name), f.name);
+      r.onload = () => importParsed($("catalogStandardSelect").value, parseCatalog(String(r.result || ""), f.name), f.name);
       r.readAsText(f);
     };
     $("fetchUrlBtn").onclick = async () => {
-      const url = $("catalogUrlInput").value.trim(); const std = $("catalogStandardSelect").value;
+      const url = $("catalogUrlInput").value.trim();
+      const std = $("catalogStandardSelect").value;
       if (!url) return toast("Ingresa una URL");
       try {
-        const res = await fetch(url, { cache: "no-store" });
-        const items = parseCatalog(await res.text(), url);
+        const txt = await fetchJsonIfExists(url);
+        const parsed = parseCatalog(txt, url);
         localStorage.setItem(std === "cie10" ? META.url10 : META.url11, url);
-        await applyCatalog(std, items, url);
-      } catch (_) { toast("Error al cargar URL"); }
+        await importParsed(std, parsed, url);
+      } catch (_) {
+        toast("No se pudo cargar la URL (revisa ruta o CORS)");
+      }
     };
     $("restoreDefaultBtn").onclick = async () => {
       const std = $("catalogStandardSelect").value;
@@ -447,7 +521,7 @@ ${line}` : line;
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
-      fetch("./version.json", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).then((v) => {
+      fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => r.ok ? r.json() : null).then((v) => {
         if (v?.version) $("appVersionLabel").textContent = v.version;
       }).catch(() => {});
     }
@@ -455,13 +529,32 @@ ${line}` : line;
     (async () => {
       $("patientName").value = localStorage.getItem(META.patient) || "";
       $("clinicalNote").value = localStorage.getItem(META.note) || "";
+
       for (const std of ["cie10", "cie11"]) {
         const saved = await idbGet(std).catch(() => null);
         if (Array.isArray(saved) && saved.length) catalogs[std] = saved;
       }
-      populateChapters(); render();
-      const u10 = localStorage.getItem(META.url10);
-      if (u10) fetch(u10, { cache: "no-store" }).then((r) => r.text()).then((t) => applyCatalog("cie10", parseCatalog(t, u10), u10)).catch(() => {});
+      populateChapters();
+      render();
+
+      const sources = [
+        { std: "cie10", url: localStorage.getItem(META.url10) || "./cie10.json", label: "cie10.json" },
+        { std: "cie11", url: localStorage.getItem(META.url11) || "./cie11.json", label: "cie11.json" }
+      ];
+
+      for (const s of sources) {
+        try {
+          const txt = await fetchJsonIfExists(s.url);
+          await importParsed(s.std, parseCatalog(txt, s.label), s.url);
+        } catch (_) {}
+      }
+
+      if (catalogs.cie10.length <= BASE_CATALOG.cie10.length) {
+        try {
+          const txt = await fetchJsonIfExists("./codes.json");
+          await importParsed("cie10", parseCatalog(txt, "codes.json"), "./codes.json");
+        } catch (_) {}
+      }
     })();
   </script>
 </body>

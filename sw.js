@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "cie-clinico-";
-const APP_VERSION = "1.1.0";
+const APP_VERSION = "1.2.0";
 const CACHE_NAME = `${CACHE_PREFIX}${APP_VERSION}`;
 
 const CORE_ASSETS = [
@@ -34,12 +34,22 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
 
-  if (url.pathname.endsWith("/version.json") || url.pathname.endsWith("/codes.json")) {
+  const isDynamic =
+    event.request.mode === "navigate" ||
+    url.pathname.endsWith("/index.html") ||
+    url.pathname.endsWith("/version.json") ||
+    url.pathname.endsWith("/codes.json") ||
+    url.pathname.endsWith("/cie10.json") ||
+    url.pathname.endsWith("/cie11.json");
+
+  if (isDynamic) {
     event.respondWith(
       fetch(event.request)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
+          if (res.ok && url.origin === self.location.origin) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
+          }
           return res;
         })
         .catch(() => caches.match(event.request))

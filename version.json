@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "updated_at": "2026-12-28",
-  "notes": "Persistencia IndexedDB + PWA multiplataforma + logotipo SVG"
+  "notes": "Auto-carga de codes.json / cie10.json / cie11.json + soporte multi-formato JSON/CSV + network-first en sw.js + IndexedDB"
 }
