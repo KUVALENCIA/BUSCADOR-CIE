@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "cie-clinico-";
-const APP_VERSION = "1.2.0";
+const APP_VERSION = "1.2.1";
 const CACHE_NAME = `${CACHE_PREFIX}${APP_VERSION}`;
 
 const CORE_ASSETS = [
@@ -40,6 +40,7 @@ self.addEventListener("fetch", (event) => {
     url.pathname.endsWith("/version.json") ||
     url.pathname.endsWith("/codes.json") ||
     url.pathname.endsWith("/cie10.json") ||
+    url.pathname.endsWith("/cie-10.json") ||
     url.pathname.endsWith("/cie11.json");
 
   if (isDynamic) {

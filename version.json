@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.2.1",
   "updated_at": "2026-12-28",
-  "notes": "Auto-carga de codes.json / cie10.json / cie11.json + soporte multi-formato JSON/CSV + network-first en sw.js + IndexedDB"
+  "notes": "Parche de diagnóstico en auto-carga de codes.json/cie10.json/cie11.json, limpieza UTF-8 BOM y respaldo de rutas"
 }

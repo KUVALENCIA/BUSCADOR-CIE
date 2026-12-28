@@ -154,7 +154,7 @@
         <img src="./icon.svg" alt="Logo CIE-10 y CIE-11" class="brand-logo" />
         <div>
           <div class="brand-title">CIE-10 &amp; CIE-11 Clínico</div>
-          <div class="brand-subtitle">PWA instalable · IndexedDB · Auto-carga JSON/CSV · v<span id="appVersionLabel">1.2.0</span></div>
+          <div class="brand-subtitle">PWA instalable · IndexedDB · Auto-carga JSON/CSV · v<span id="appVersionLabel">1.2.1</span></div>
         </div>
       </div>
 
@@ -247,7 +247,7 @@
             <button id="fetchUrlBtn" class="btn btn-primary" type="button">Guardar</button>
           </div>
         </div>
-        <div class="help-box">Al iniciar, la app revisa <strong>IndexedDB</strong> y sincroniza automáticamente desde <code>./cie10.json</code>, <code>./cie11.json</code> o <code>./codes.json</code> si están en la misma carpeta de tu repositorio. En iPhone/iPad (Safari), usa <strong>Compartir → Agregar a pantalla de inicio</strong>.</div>
+        <div class="help-box">Al iniciar, la app revisa <strong>IndexedDB</strong> y sincroniza automáticamente desde <code>./cie10.json</code>, <code>./codes.json</code>, <code>./cie-10.json</code> o <code>./cie11.json</code> en tu repositorio. Si falla, el badge superior muestra el error exacto.</div>
         <button id="restoreDefaultBtn" class="btn btn-xs" type="button">Restaurar catálogo base</button>
       </div>
     </div>
@@ -256,7 +256,7 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const APP_VERSION = "1.2.0";
+    const APP_VERSION = "1.2.1";
     const BASE_CATALOG = {
       cie10: [
         { code: "E10.9", title: "Diabetes mellitus insulinodependiente, sin mención de complicación", chapter: "Cap. IV - Metabólicas" },
@@ -284,6 +284,11 @@
 
     const $ = (id) => document.getElementById(id);
     const toast = (msg) => { const el = $("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2600); };
+
+    function setStatusBadge(text) {
+      const el = $("sourceBadge");
+      if (el) el.textContent = text;
+    }
 
     function openDB() {
       return new Promise((res, rej) => {
@@ -318,7 +323,7 @@
     }
 
     function parseCatalog(text, name = "") {
-      const t = text.trim();
+      const t = text.replace(/^﻿/, "").trim();
       if (!t) return [];
 
       if (t.startsWith("[") || t.startsWith("{") || name.toLowerCase().endsWith(".json")) {
@@ -372,7 +377,8 @@
       const sep = url.includes("?") ? "&" : "?";
       const res = await fetch(`${url}${sep}t=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return res.text();
+      const raw = await res.text();
+      return raw.replace(/^﻿/, "");
     }
 
     async function applyCatalog(std, items, src) {
@@ -422,7 +428,7 @@
 
       $("resultsHeading").textContent = `Resultados ${label}`;
       $("loadedCount").textContent = list.length.toLocaleString("es-MX");
-      $("sourceBadge").textContent = `Fuente: ${localStorage.getItem(currentStandard === "cie10" ? META.src10 : META.src11) || "Base"}`;
+      setStatusBadge(`Fuente: ${localStorage.getItem(currentStandard === "cie10" ? META.src10 : META.src11) || "Base"}`);
 
       const filtered = list.filter((it) => (ch === "ALL" || it.chapter === ch) && terms.every((t) => norm(`${it.code} ${it.title} ${it.chapter}`).includes(t)));
       $("matchCount").textContent = filtered.length.toLocaleString("es-MX");
@@ -495,8 +501,8 @@ ${line}` : line;
         const parsed = parseCatalog(txt, url);
         localStorage.setItem(std === "cie10" ? META.url10 : META.url11, url);
         await importParsed(std, parsed, url);
-      } catch (_) {
-        toast("No se pudo cargar la URL (revisa ruta o CORS)");
+      } catch (err) {
+        toast(`Error: ${err.message || "revisa ruta o CORS"}`);
       }
     };
     $("restoreDefaultBtn").onclick = async () => {
@@ -537,23 +543,33 @@ ${line}` : line;
       populateChapters();
       render();
 
-      const sources = [
-        { std: "cie10", url: localStorage.getItem(META.url10) || "./cie10.json", label: "cie10.json" },
-        { std: "cie11", url: localStorage.getItem(META.url11) || "./cie11.json", label: "cie11.json" }
+      const candidates = [
+        { std: "cie10", urls: [localStorage.getItem(META.url10), "./cie10.json", "./codes.json", "./cie-10.json"].filter(Boolean) },
+        { std: "cie11", urls: [localStorage.getItem(META.url11), "./cie11.json"].filter(Boolean) }
       ];
 
-      for (const s of sources) {
-        try {
-          const txt = await fetchJsonIfExists(s.url);
-          await importParsed(s.std, parseCatalog(txt, s.label), s.url);
-        } catch (_) {}
-      }
+      const errors = [];
 
-      if (catalogs.cie10.length <= BASE_CATALOG.cie10.length) {
-        try {
-          const txt = await fetchJsonIfExists("./codes.json");
-          await importParsed("cie10", parseCatalog(txt, "codes.json"), "./codes.json");
-        } catch (_) {}
+      for (const entry of candidates) {
+        let loaded = false;
+        for (const url of entry.urls) {
+          try {
+            const txt = await fetchJsonIfExists(url);
+            const parsed = parseCatalog(txt, url);
+            const count = Array.isArray(parsed)
+              ? parsed.length
+              : (parsed?.cie10?.length || 0) + (parsed?.cie11?.length || 0);
+            if (!count) throw new Error("0 filas válidas");
+            await importParsed(entry.std, parsed, url);
+            loaded = true;
+            break;
+          } catch (err) {
+            errors.push(`${entry.std}:${url} (${err.message || "error"})`);
+          }
+        }
+        if (!loaded && entry.std === "cie10" && errors.length) {
+          setStatusBadge(`Fuente: Base · ${errors[errors.length - 1]}`);
+        }
       }
     })();
   </script>
