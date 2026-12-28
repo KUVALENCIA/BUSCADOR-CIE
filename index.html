@@ -23,7 +23,6 @@
       --border: #e2e8f0;
       --border-strong: #cbd5e1;
       --danger: #dc2626;
-      --success: #16a34a;
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
@@ -32,11 +31,7 @@
       --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.10);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -51,518 +46,185 @@
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     }
 
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 24px 18px 56px;
-    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 24px 18px 56px; }
 
-    /* Header */
     .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px 22px;
-      box-shadow: var(--shadow-md);
-      margin-bottom: 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px);
+      border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px 22px;
+      box-shadow: var(--shadow-md); margin-bottom: 20px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .brand { display: flex; align-items: center; gap: 14px; }
 
     .brand-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
+      width: 48px; height: 48px; border-radius: 14px;
       background: linear-gradient(135deg, var(--primary), var(--accent-teal));
-      display: grid;
-      place-items: center;
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
-      flex-shrink: 0;
+      display: grid; place-items: center; color: #fff;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25); flex-shrink: 0;
     }
 
-    .brand-title {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text-main);
-    }
+    .brand-title { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-subtitle { font-size: 0.86rem; color: var(--text-muted); }
+    .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
-    .brand-subtitle {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
-
-    .topbar-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    /* Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 15px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--bg-surface);
-      color: var(--text-main);
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 15px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
+      background: var(--bg-surface); color: var(--text-main); font-size: 0.88rem;
+      font-weight: 600; cursor: pointer; transition: all 0.16s ease;
     }
-
-    .btn:hover {
-      background: var(--bg-subtle);
-      border-color: #94a3b8;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-      border-color: var(--primary-hover);
-    }
-
-    .btn-soft {
-      background: var(--primary-soft);
-      border-color: #bae6fd;
-      color: var(--primary-hover);
-    }
-
-    .btn-soft:hover {
-      background: #bae6fd;
-    }
+    .btn:hover { background: var(--bg-subtle); border-color: #94a3b8; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-soft { background: var(--primary-soft); border-color: #bae6fd; color: var(--primary-hover); }
+    .btn-soft:hover { background: #bae6fd; }
 
     .btn-voice.listening {
-      background: #fee2e2;
-      border-color: #fca5a5;
-      color: var(--danger);
+      background: #fee2e2; border-color: #fca5a5; color: var(--danger);
       animation: pulse 1.3s infinite;
     }
-
     @keyframes pulse {
       0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.25); }
       50% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
     }
 
-    /* Search & Controls Card */
     .search-panel {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow-md);
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-md);
       margin-bottom: 20px;
     }
 
     .mode-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 16px;
     }
 
     .segmented {
-      display: inline-flex;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      padding: 4px;
-      border-radius: 10px;
-      gap: 4px;
+      display: inline-flex; background: var(--bg-subtle); border: 1px solid var(--border);
+      padding: 4px; border-radius: 10px; gap: 4px;
     }
 
     .seg-btn {
-      padding: 8px 16px;
-      border: none;
-      border-radius: 7px;
-      background: transparent;
-      color: var(--text-muted);
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      padding: 8px 16px; border: none; border-radius: 7px; background: transparent;
+      color: var(--text-muted); font-weight: 700; font-size: 0.9rem; cursor: pointer;
     }
+    .seg-btn.active { background: var(--bg-surface); color: var(--primary); box-shadow: var(--shadow-sm); }
 
-    .seg-btn.active {
-      background: var(--bg-surface);
-      color: var(--primary);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .stats-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
+    .stats-row { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.84rem; color: var(--text-muted); }
     .pill {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-weight: 600;
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      padding: 5px 11px; border-radius: 999px; font-weight: 600;
     }
-
-    .pill strong {
-      color: var(--text-main);
-    }
+    .pill strong { color: var(--text-main); }
 
     .search-box-wrap {
-      display: grid;
-      grid-template-columns: 1fr auto auto;
-      gap: 10px;
-      margin-bottom: 14px;
+      display: grid; grid-template-columns: 1fr auto auto; gap: 10px; margin-bottom: 14px;
     }
+    @media (max-width: 720px) { .search-box-wrap { grid-template-columns: 1fr; } }
 
-    @media (max-width: 720px) {
-      .search-box-wrap {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .input-group {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
+    .input-group { position: relative; display: flex; align-items: center; }
     .search-input {
-      width: 100%;
-      padding: 13px 42px 13px 44px;
-      font-size: 1rem;
-      border: 1.5px solid var(--border-strong);
-      border-radius: var(--radius-md);
-      background: var(--bg-surface);
-      color: var(--text-main);
-      outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      width: 100%; padding: 13px 42px 13px 44px; font-size: 1rem;
+      border: 1.5px solid var(--border-strong); border-radius: var(--radius-md);
+      background: var(--bg-surface); color: var(--text-main); outline: none;
     }
-
-    .search-input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.14);
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 14px;
-      color: var(--text-light);
-      pointer-events: none;
-    }
-
+    .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.14); }
+    .search-icon { position: absolute; left: 14px; color: var(--text-light); pointer-events: none; }
     .clear-btn {
-      position: absolute;
-      right: 10px;
-      background: transparent;
-      border: none;
-      color: var(--text-light);
-      cursor: pointer;
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-size: 0.9rem;
+      position: absolute; right: 10px; background: transparent; border: none;
+      color: var(--text-light); cursor: pointer; padding: 4px 8px; border-radius: 6px;
     }
 
-    .clear-btn:hover {
-      background: var(--bg-subtle);
-      color: var(--text-main);
-    }
-
-    .filters-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .filters-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
     .select-filter {
-      padding: 9px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      font-size: 0.88rem;
-      min-width: 220px;
-      flex: 1;
-      max-width: 420px;
+      padding: 9px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
+      background: var(--bg-subtle); color: var(--text-main); font-size: 0.88rem;
+      min-width: 220px; flex: 1; max-width: 420px;
     }
 
-    /* Main Grid: Results + Clinical Note */
     .workspace-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.65fr) minmax(290px, 1fr);
-      gap: 20px;
-      align-items: start;
+      display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(290px, 1fr);
+      gap: 20px; align-items: start;
     }
-
-    @media (max-width: 960px) {
-      .workspace-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    @media (max-width: 960px) { .workspace-grid { grid-template-columns: 1fr; } }
 
     .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-md);
-      overflow: hidden;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-md); overflow: hidden;
     }
-
     .card-header {
-      padding: 15px 18px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--bg-subtle);
+      padding: 15px 18px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; background: var(--bg-subtle);
     }
-
-    .card-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-    }
+    .card-title { font-size: 0.98rem; font-weight: 700; }
 
     .results-list {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 640px;
-      overflow-y: auto;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+      max-height: 640px; overflow-y: auto;
     }
 
     .result-item {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      background: var(--bg-surface);
-      transition: all 0.15s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px 16px;
+      background: var(--bg-surface); display: flex; flex-direction: column; gap: 8px;
     }
-
-    .result-item:hover {
-      border-color: #7dd3fc;
-      box-shadow: var(--shadow-sm);
-      transform: translateY(-1px);
-    }
-
-    .result-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .code-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .result-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .code-group { display: flex; align-items: center; gap: 8px; }
 
     .code-badge {
-      background: var(--primary-soft);
-      color: var(--primary-hover);
-      border: 1px solid #bae6fd;
-      padding: 3px 10px;
-      border-radius: 7px;
-      font-weight: 800;
-      font-size: 0.92rem;
-      letter-spacing: 0.02em;
+      background: var(--primary-soft); color: var(--primary-hover); border: 1px solid #bae6fd;
+      padding: 3px 10px; border-radius: 7px; font-weight: 800; font-size: 0.92rem;
     }
-
-    .code-badge.cie11 {
-      background: var(--accent-teal-soft);
-      color: #0f766e;
-      border-color: #99f6e4;
-    }
+    .code-badge.cie11 { background: var(--accent-teal-soft); color: #0f766e; border-color: #99f6e4; }
 
     .chapter-tag {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      background: var(--bg-subtle);
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
+      font-size: 0.78rem; color: var(--text-muted); background: var(--bg-subtle);
+      padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border);
     }
 
-    .result-desc {
-      font-size: 0.96rem;
-      font-weight: 600;
-      color: var(--text-main);
-    }
+    .result-desc { font-size: 0.96rem; font-weight: 600; }
+    .result-notes { font-size: 0.82rem; color: var(--text-muted); }
+    .result-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-xs { padding: 6px 11px; font-size: 0.8rem; border-radius: 7px; }
 
-    .result-notes {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .result-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 2px;
-    }
-
-    .btn-xs {
-      padding: 6px 11px;
-      font-size: 0.8rem;
-      border-radius: 7px;
-    }
-
-    /* Clinical Note Sidebar */
-    .note-body {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
+    .note-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
     .note-textarea {
-      width: 100%;
-      min-height: 220px;
-      padding: 12px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-strong);
-      font-family: inherit;
-      font-size: 0.9rem;
-      color: var(--text-main);
-      background: var(--bg-subtle);
-      resize: vertical;
+      width: 100%; min-height: 220px; padding: 12px; border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong); font-family: inherit; font-size: 0.9rem;
+      background: var(--bg-subtle); resize: vertical;
     }
+    .note-footer { display: flex; flex-wrap: wrap; gap: 8px; }
 
-    .note-textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      background: #fff;
-    }
-
-    .note-footer {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    /* Catalog Manager Modal */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(3px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 100;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
+    .modal-backdrop.open { display: flex; }
     .modal {
-      width: 100%;
-      max-width: 640px;
-      background: var(--bg-surface);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-lg);
-      overflow: hidden;
-      max-height: 90vh;
-      display: flex;
-      flex-direction: column;
+      width: 100%; max-width: 640px; background: var(--bg-surface); border-radius: var(--radius-lg);
+      border: 1px solid var(--border); box-shadow: var(--shadow-lg); overflow: hidden;
+      max-height: 90vh; display: flex; flex-direction: column;
     }
-
-    .modal-body {
-      padding: 20px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .field-label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--text-main);
-    }
-
+    .modal-body { padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+    .field-label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
     .text-input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      font-size: 0.9rem;
+      width: 100%; padding: 10px 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong); font-size: 0.9rem;
     }
-
     .help-box {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 12px; font-size: 0.82rem; color: var(--text-muted);
     }
 
-    .empty-state {
-      text-align: center;
-      padding: 36px 18px;
-      color: var(--text-muted);
-    }
-
-    /* Toast */
     .toast {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background: #0f172a;
-      color: #fff;
-      padding: 11px 16px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      box-shadow: var(--shadow-lg);
-      opacity: 0;
-      transform: translateY(10px);
-      transition: all 0.2s ease;
-      pointer-events: none;
-      z-index: 200;
+      position: fixed; bottom: 22px; right: 22px; background: #0f172a; color: #fff;
+      padding: 11px 16px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+      box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(10px);
+      transition: all 0.2s ease; pointer-events: none; z-index: 200;
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
@@ -576,14 +238,12 @@
         </div>
         <div>
           <div class="brand-title">Consulta Rápida CIE-10 y CIE-11</div>
-          <div class="brand-subtitle">Búsqueda diagnóstica, dictado por voz y carga de catálogos completos</div>
+          <div class="brand-subtitle">Persistencia en IndexedDB + auto-carga desde URL o GitHub Pages</div>
         </div>
       </div>
 
       <div class="topbar-actions">
-        <button id="openCatalogBtn" class="btn btn-soft" type="button">
-          Cargar / Actualizar Catálogo
-        </button>
+        <button id="openCatalogBtn" class="btn btn-soft" type="button">Cargar / Actualizar Catálogo</button>
       </div>
     </header>
 
@@ -616,13 +276,8 @@
           <button id="clearSearchBtn" class="clear-btn" type="button" title="Limpiar búsqueda">✕</button>
         </div>
 
-        <button id="voiceBtn" class="btn btn-voice" type="button" title="Dictar diagnóstico por voz">
-          🎤 Dictar
-        </button>
-
-        <button id="resetFilterBtn" class="btn" type="button">
-          Ver todos
-        </button>
+        <button id="voiceBtn" class="btn btn-voice" type="button" title="Dictar diagnóstico por voz">🎤 Dictar</button>
+        <button id="resetFilterBtn" class="btn" type="button">Ver todos</button>
       </div>
 
       <div class="filters-row">
@@ -636,7 +291,7 @@
       <section class="card">
         <div class="card-header">
           <h2 class="card-title" id="resultsHeading">Resultados CIE-10</h2>
-          <span style="font-size:0.8rem; color:var(--text-light);" id="limitHint">Mostrando hasta 120 resultados</span>
+          <span style="font-size:0.8rem; color:var(--text-light);">Mostrando hasta 120 resultados</span>
         </div>
         <div id="resultsList" class="results-list"></div>
       </section>
@@ -650,7 +305,7 @@
           <textarea
             id="clinicalNote"
             class="note-textarea"
-            placeholder="Haz clic en '+ Nota' en cualquier diagnóstico para ir armando tu listado..."
+            placeholder="Haz clic en '+ Agregar a nota' en cualquier diagnóstico para ir armando tu listado..."
           ></textarea>
           <div class="note-footer">
             <button id="copyNoteBtn" class="btn btn-primary btn-xs" type="button">Copiar nota</button>
@@ -660,7 +315,6 @@
     </main>
   </div>
 
-  <!-- Modal para cargar catálogo completo -->
   <div id="catalogModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
       <div class="card-header">
@@ -677,27 +331,25 @@
         </div>
 
         <div>
-          <label class="field-label" for="catalogFileInput">Subir archivo local (.json o .csv)</label>
+          <label class="field-label" for="catalogFileInput">Subir archivo local (.json o .csv) — se guarda en IndexedDB</label>
           <input id="catalogFileInput" class="text-input" type="file" accept=".json,.csv,application/json,text/csv" />
         </div>
 
         <div>
-          <label class="field-label" for="catalogUrlInput">O cargar desde URL pública (.json o .csv)</label>
+          <label class="field-label" for="catalogUrlInput">O URL persistente (.json o .csv) — se guarda y auto-sincroniza al abrir</label>
           <div style="display:flex; gap:8px;">
             <input
               id="catalogUrlInput"
               class="text-input"
               type="url"
-              placeholder="https://raw.githubusercontent.com/.../codes.json"
+              placeholder="./codes.json o https://raw.githubusercontent.com/.../codes.json"
             />
-            <button id="fetchUrlBtn" class="btn btn-primary" type="button">Cargar URL</button>
+            <button id="fetchUrlBtn" class="btn btn-primary" type="button">Guardar y Cargar</button>
           </div>
         </div>
 
         <div class="help-box">
-          <strong>Formatos aceptados:</strong><br/>
-          • <strong>JSON:</strong> arreglo de objetos con campos como <code>code</code> / <code>codigo</code>, <code>title</code> / <code>description</code> / <code>nombre</code> y opcionalmente <code>chapter</code> / <code>capitulo</code>.<br/>
-          • <strong>CSV:</strong> columnas separadas por coma o punto y coma (ej. <code>codigo,descripcion,capitulo</code>). Los datos cargados se guardan en el navegador para la clasificación seleccionada.
+          <strong>Por qué antes no guardaba:</strong> <code>localStorage</code> falla silenciosamente en archivos grandes (~5 MB). Ahora se usa <strong>IndexedDB</strong> para almacenar el catálogo completo y <code>localStorage</code> solo para recordar la URL de origen y tu nota clínica.
         </div>
 
         <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
@@ -710,7 +362,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // Catálogo base inicial (para uso inmediato antes de cargar un archivo completo)
     const BASE_CATALOG = {
       cie10: [
         { code: "E10.9", title: "Diabetes mellitus insulinodependiente, sin mención de complicación", chapter: "Cap. IV - Enfermedades endocrinas, nutricionales y metabólicas" },
@@ -734,11 +385,16 @@
       ]
     };
 
-    const STORAGE_KEYS = {
-      cie10: "app_cie10_custom_v1",
-      cie11: "app_cie11_custom_v1",
-      note: "app_cie_clinical_note_v1"
+    const META_KEYS = {
+      note: "app_cie_clinical_note_v1",
+      urlCie10: "app_cie10_source_url_v1",
+      urlCie11: "app_cie11_source_url_v1",
+      sourceCie10: "app_cie10_source_label_v1",
+      sourceCie11: "app_cie11_source_label_v1"
     };
+
+    const DB_NAME = "cie_catalog_db_v1";
+    const STORE_NAME = "catalogs";
 
     let currentStandard = "cie10";
     let catalogs = {
@@ -777,19 +433,63 @@
       els.toast.textContent = msg;
       els.toast.classList.add("show");
       clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => els.toast.classList.remove("show"), 2400);
+      showToast._timer = setTimeout(() => els.toast.classList.remove("show"), 2800);
+    }
+
+    function openCatalogDB() {
+      return new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) return reject(new Error("IndexedDB no disponible"));
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error || new Error("Error abriendo IndexedDB"));
+      });
+    }
+
+    async function idbGetCatalog(std) {
+      const db = await openCatalogDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.get(std);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function idbSetCatalog(std, items) {
+      const db = await openCatalogDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.put(items, std);
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function idbDeleteCatalog(std) {
+      const db = await openCatalogDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.delete(std);
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
     }
 
     function normalizeText(str) {
-      return (str || "")
-        .toString()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .trim();
+      return (str || "").toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
     }
 
     function normalizeItem(raw, fallbackChapter = "General") {
+      if (!raw || typeof raw !== "object") return null;
       const code = (raw.code || raw.codigo || raw.id || raw.clave || "").toString().trim();
       const title = (raw.title || raw.description || raw.descripcion || raw.nombre || raw.name || "").toString().trim();
       const chapter = (raw.chapter || raw.capitulo || raw.grupo || raw.category || fallbackChapter).toString().trim() || fallbackChapter;
@@ -802,14 +502,13 @@
       const trimmed = text.trim();
       if (!trimmed) throw new Error("El archivo está vacío.");
 
-      if (trimmed.startsWith("[") || trimmed.startsWith("{") || filename.endsWith(".json")) {
+      if (trimmed.startsWith("[") || trimmed.startsWith("{") || filename.toLowerCase().endsWith(".json")) {
         const parsed = JSON.parse(trimmed);
         const arr = Array.isArray(parsed) ? parsed : (parsed.codes || parsed.items || parsed.data || []);
         if (!Array.isArray(arr)) throw new Error("El JSON no contiene una lista de códigos.");
         return arr.map(item => normalizeItem(item)).filter(Boolean);
       }
 
-      // Parseo CSV básico con soporte para comillas
       const lines = trimmed.split(/\r?\n/).filter(l => l.trim().length > 0);
       if (lines.length < 2) throw new Error("El CSV no tiene suficientes filas.");
       const delimiter = lines[0].includes(";") && !lines[0].includes(",") ? ";" : ",";
@@ -820,14 +519,9 @@
         let inQuotes = false;
         for (let i = 0; i < line.length; i++) {
           const ch = line[i];
-          if (ch === '"') {
-            inQuotes = !inQuotes;
-          } else if (ch === delimiter && !inQuotes) {
-            result.push(cur.trim());
-            cur = "";
-          } else {
-            cur += ch;
-          }
+          if (ch === '"') inQuotes = !inQuotes;
+          else if (ch === delimiter && !inQuotes) { result.push(cur.trim()); cur = ""; }
+          else cur += ch;
         }
         result.push(cur.trim());
         return result;
@@ -840,28 +534,20 @@
 
       return lines.slice(1).map(line => {
         const cols = splitRow(line);
-        const code = cols[codeIdx >= 0 ? codeIdx : 0] || "";
-        const title = cols[titleIdx >= 0 ? titleIdx : 1] || "";
-        const chapter = chapIdx >= 0 ? (cols[chapIdx] || "General") : "General";
-        return normalizeItem({ code, title, chapter });
+        return normalizeItem({
+          code: cols[codeIdx >= 0 ? codeIdx : 0] || "",
+          title: cols[titleIdx >= 0 ? titleIdx : 1] || "",
+          chapter: chapIdx >= 0 ? (cols[chapIdx] || "General") : "General"
+        });
       }).filter(Boolean);
     }
 
-    function loadPersistedCatalogs() {
-      ["cie10", "cie11"].forEach(std => {
-        try {
-          const saved = localStorage.getItem(STORAGE_KEYS[std]);
-          if (saved) {
-            const parsed = JSON.parse(saved);
-            if (Array.isArray(parsed) && parsed.length > 0) {
-              catalogs[std] = parsed;
-            }
-          }
-        } catch (_) {}
-      });
+    function getSourceKey(std) {
+      return std === "cie10" ? META_KEYS.sourceCie10 : META_KEYS.sourceCie11;
+    }
 
-      const savedNote = localStorage.getItem(STORAGE_KEYS.note);
-      if (savedNote) els.clinicalNote.value = savedNote;
+    function getUrlKey(std) {
+      return std === "cie10" ? META_KEYS.urlCie10 : META_KEYS.urlCie11;
     }
 
     function populateChapterFilter() {
@@ -876,6 +562,12 @@
       });
     }
 
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
     function renderResults() {
       const list = catalogs[currentStandard];
       const queryNorm = normalizeText(els.searchInput.value);
@@ -884,9 +576,7 @@
 
       els.resultsHeading.textContent = currentStandard === "cie10" ? "Resultados CIE-10" : "Resultados CIE-11";
       els.loadedCount.textContent = list.length.toLocaleString("es-MX");
-
-      const hasCustom = Boolean(localStorage.getItem(STORAGE_KEYS[currentStandard]));
-      els.sourceBadge.textContent = hasCustom ? "Fuente: Catálogo cargado" : "Fuente: Catálogo base";
+      els.sourceBadge.textContent = `Fuente: ${localStorage.getItem(getSourceKey(currentStandard)) || "Catálogo base"}`;
 
       const filtered = list.filter(item => {
         if (selectedChapter !== "ALL" && item.chapter !== selectedChapter) return false;
@@ -896,27 +586,20 @@
       });
 
       els.matchCount.textContent = filtered.length.toLocaleString("es-MX");
-
-      const maxDisplay = 120;
-      const visible = filtered.slice(0, maxDisplay);
+      const visible = filtered.slice(0, 120);
 
       if (!visible.length) {
-        els.resultsList.innerHTML = `
-          <div class="empty-state">
-            No se encontraron diagnósticos que coincidan con tu búsqueda.
-          </div>
-        `;
+        els.resultsList.innerHTML = `<div class="empty-state" style="text-align:center;padding:36px 18px;color:var(--text-muted);">No se encontraron diagnósticos que coincidan con tu búsqueda.</div>`;
         return;
       }
 
       els.resultsList.innerHTML = "";
+      const labelStd = currentStandard === "cie10" ? "CIE-10" : "CIE-11";
+      const badgeClass = currentStandard === "cie11" ? "code-badge cie11" : "code-badge";
+
       visible.forEach(item => {
         const card = document.createElement("article");
         card.className = "result-item";
-
-        const badgeClass = currentStandard === "cie11" ? "code-badge cie11" : "code-badge";
-        const labelStd = currentStandard === "cie10" ? "CIE-10" : "CIE-11";
-
         card.innerHTML = `
           <div class="result-top">
             <div class="code-group">
@@ -934,8 +617,7 @@
         `;
 
         card.querySelector(".copy-one-btn").addEventListener("click", () => {
-          const textToCopy = `${item.code} - ${item.title} (${labelStd})`;
-          navigator.clipboard?.writeText(textToCopy);
+          navigator.clipboard?.writeText(`${item.code} - ${item.title} (${labelStd})`);
           showToast(`Copiado: ${item.code}`);
         });
 
@@ -943,7 +625,7 @@
           const line = `• [${labelStd} ${item.code}] ${item.title}`;
           const current = els.clinicalNote.value.trim();
           els.clinicalNote.value = current ? `${current}\n${line}` : line;
-          localStorage.setItem(STORAGE_KEYS.note, els.clinicalNote.value);
+          localStorage.setItem(META_KEYS.note, els.clinicalNote.value);
           showToast(`Agregado a nota: ${item.code}`);
         });
 
@@ -951,12 +633,68 @@
       });
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    async function saveAndApplyCatalog(std, items, sourceLabel) {
+      if (!items.length) {
+        showToast("No se encontraron registros válidos en el archivo.");
+        return;
+      }
+      catalogs[std] = items;
+      try {
+        await idbSetCatalog(std, items);
+        localStorage.setItem(getSourceKey(std), sourceLabel);
+        showToast(`${items.length.toLocaleString("es-MX")} códigos guardados en IndexedDB (${std.toUpperCase()})`);
+      } catch (err) {
+        showToast(`Cargado en memoria, pero falló IndexedDB: ${err.message || err}`);
+      }
+      setStandard(std);
+      els.catalogModal.classList.remove("open");
+    }
+
+    async function fetchAndSaveUrl(std, url, silent = false) {
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+      const items = parseCatalogContent(text, url);
+      localStorage.setItem(getUrlKey(std), url);
+      await saveAndApplyCatalog(std, items, silent ? "Auto-URL" : url);
+    }
+
+    async function initCatalogs() {
+      const savedNote = localStorage.getItem(META_KEYS.note);
+      if (savedNote) els.clinicalNote.value = savedNote;
+
+      for (const std of ["cie10", "cie11"]) {
+        try {
+          const stored = await idbGetCatalog(std);
+          if (Array.isArray(stored) && stored.length > 0) {
+            catalogs[std] = stored;
+          }
+        } catch (_) {}
+      }
+
+      populateChapterFilter();
+      renderResults();
+
+      // Revalidar en segundo plano si hay URL configurada o ./codes.json en CIE-10 sin catálogo custom
+      const url10 = localStorage.getItem(META_KEYS.urlCie10);
+      if (url10) {
+        fetchAndSaveUrl("cie10", url10, true).catch(() => {});
+      } else if (catalogs.cie10.length <= BASE_CATALOG.cie10.length) {
+        fetch("./codes.json", { cache: "no-store" })
+          .then(r => (r.ok ? r.text() : Promise.reject()))
+          .then(txt => {
+            const items = parseCatalogContent(txt, "codes.json");
+            if (items.length > BASE_CATALOG.cie10.length) {
+              saveAndApplyCatalog("cie10", items, "./codes.json");
+            }
+          })
+          .catch(() => {});
+      }
+
+      const url11 = localStorage.getItem(META_KEYS.urlCie11);
+      if (url11) {
+        fetchAndSaveUrl("cie11", url11, true).catch(() => {});
+      }
     }
 
     function setStandard(std) {
@@ -970,74 +708,28 @@
       renderResults();
     }
 
-    function applyImportedCatalog(std, items) {
-      if (!items.length) {
-        showToast("No se encontraron registros válidos en el archivo.");
-        return;
-      }
-      catalogs[std] = items;
-      try {
-        localStorage.setItem(STORAGE_KEYS[std], JSON.stringify(items));
-      } catch (_) {
-        showToast("Cargado en memoria (límite de almacenamiento del navegador alcanzado).");
-      }
-      setStandard(std);
-      els.catalogModal.classList.remove("open");
-      showToast(`${items.length.toLocaleString("es-MX")} códigos cargados en ${std.toUpperCase()}`);
-    }
-
-    // Dictado por voz
     function initVoice() {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition) {
-        els.voiceBtn.addEventListener("click", () => {
-          showToast("El dictado por voz no está disponible en este navegador.");
-        });
+        els.voiceBtn.addEventListener("click", () => showToast("Dictado por voz no disponible aquí."));
         return;
       }
-
       const recognition = new SpeechRecognition();
       recognition.lang = "es-MX";
-      recognition.interimResults = false;
-      recognition.maxAlternatives = 1;
-
       let active = false;
 
       els.voiceBtn.addEventListener("click", () => {
-        if (active) {
-          recognition.stop();
-          return;
-        }
-        try {
-          recognition.start();
-        } catch (_) {}
+        if (active) recognition.stop();
+        else { try { recognition.start(); } catch (_) {} }
       });
-
-      recognition.onstart = () => {
-        active = true;
-        els.voiceBtn.classList.add("listening");
-        els.voiceBtn.textContent = "⏹ Escuchando...";
-      };
-
-      recognition.onend = () => {
-        active = false;
-        els.voiceBtn.classList.remove("listening");
-        els.voiceBtn.textContent = "🎤 Dictar";
-      };
-
-      recognition.onresult = (event) => {
-        const transcript = event.results[0][0].transcript;
-        els.searchInput.value = transcript;
+      recognition.onstart = () => { active = true; els.voiceBtn.classList.add("listening"); els.voiceBtn.textContent = "⏹ Escuchando..."; };
+      recognition.onend = () => { active = false; els.voiceBtn.classList.remove("listening"); els.voiceBtn.textContent = "🎤 Dictar"; };
+      recognition.onresult = (e) => {
+        els.searchInput.value = e.results[0][0].transcript;
         renderResults();
-        showToast(`Buscando: "${transcript}"`);
-      };
-
-      recognition.onerror = () => {
-        showToast("No se pudo capturar el audio.");
       };
     }
 
-    // Eventos principales
     els.tabCie10.addEventListener("click", () => setStandard("cie10"));
     els.tabCie11.addEventListener("click", () => setStandard("cie11"));
     els.searchInput.addEventListener("input", renderResults);
@@ -1055,38 +747,31 @@
       renderResults();
     });
 
-    els.clinicalNote.addEventListener("input", () => {
-      localStorage.setItem(STORAGE_KEYS.note, els.clinicalNote.value);
-    });
-
+    els.clinicalNote.addEventListener("input", () => localStorage.setItem(META_KEYS.note, els.clinicalNote.value));
     els.copyNoteBtn.addEventListener("click", () => {
-      if (!els.clinicalNote.value.trim()) {
-        showToast("La nota está vacía.");
-        return;
-      }
+      if (!els.clinicalNote.value.trim()) return showToast("La nota está vacía.");
       navigator.clipboard?.writeText(els.clinicalNote.value);
-      showToast("Nota clínica copiada al portapapeles.");
+      showToast("Nota copiada.");
     });
-
     els.clearNoteBtn.addEventListener("click", () => {
       els.clinicalNote.value = "";
-      localStorage.removeItem(STORAGE_KEYS.note);
+      localStorage.removeItem(META_KEYS.note);
       showToast("Nota limpiada.");
     });
 
-    // Modal de carga de catálogo
     els.openCatalogBtn.addEventListener("click", () => {
-      els.catalogStandardSelect.value = currentStandard;
+      const std = currentStandard;
+      els.catalogStandardSelect.value = std;
+      els.catalogUrlInput.value = localStorage.getItem(getUrlKey(std)) || "";
       els.catalogModal.classList.add("open");
     });
 
-    els.closeCatalogBtn.addEventListener("click", () => {
-      els.catalogModal.classList.remove("open");
+    els.catalogStandardSelect.addEventListener("change", () => {
+      els.catalogUrlInput.value = localStorage.getItem(getUrlKey(els.catalogStandardSelect.value)) || "";
     });
 
-    els.catalogModal.addEventListener("click", (e) => {
-      if (e.target === els.catalogModal) els.catalogModal.classList.remove("open");
-    });
+    els.closeCatalogBtn.addEventListener("click", () => els.catalogModal.classList.remove("open"));
+    els.catalogModal.addEventListener("click", (e) => { if (e.target === els.catalogModal) els.catalogModal.classList.remove("open"); });
 
     els.catalogFileInput.addEventListener("change", (e) => {
       const file = e.target.files?.[0];
@@ -1094,8 +779,9 @@
       const reader = new FileReader();
       reader.onload = () => {
         try {
+          const std = els.catalogStandardSelect.value;
           const items = parseCatalogContent(String(reader.result || ""), file.name);
-          applyImportedCatalog(els.catalogStandardSelect.value, items);
+          saveAndApplyCatalog(std, items, `Archivo: ${file.name}`);
         } catch (err) {
           showToast(err.message || "Error al leer el archivo.");
         }
@@ -1105,36 +791,29 @@
 
     els.fetchUrlBtn.addEventListener("click", async () => {
       const url = els.catalogUrlInput.value.trim();
-      if (!url) {
-        showToast("Ingresa una URL válida.");
-        return;
-      }
+      const std = els.catalogStandardSelect.value;
+      if (!url) return showToast("Ingresa una URL válida.");
       try {
-        showToast("Descargando catálogo...");
-        const res = await fetch(url);
-        if (!res.ok) throw new Error(`Error HTTP ${res.status}`);
-        const text = await res.text();
-        const items = parseCatalogContent(text, url);
-        applyImportedCatalog(els.catalogStandardSelect.value, items);
-      } catch (err) {
+        showToast("Descargando y guardando URL...");
+        await fetchAndSaveUrl(std, url, false);
+      } catch (_) {
         showToast("No se pudo cargar la URL (revisa CORS o el enlace).");
       }
     });
 
-    els.restoreDefaultBtn.addEventListener("click", () => {
+    els.restoreDefaultBtn.addEventListener("click", async () => {
       const std = els.catalogStandardSelect.value;
-      localStorage.removeItem(STORAGE_KEYS[std]);
+      await idbDeleteCatalog(std).catch(() => {});
+      localStorage.removeItem(getSourceKey(std));
+      localStorage.removeItem(getUrlKey(std));
       catalogs[std] = [...BASE_CATALOG[std]];
       setStandard(std);
       els.catalogModal.classList.remove("open");
       showToast(`Catálogo base restaurado en ${std.toUpperCase()}.`);
     });
 
-    // Inicialización
-    loadPersistedCatalogs();
-    populateChapterFilter();
-    renderResults();
     initVoice();
+    initCatalogs();
   </script>
 </body>
 </html>
