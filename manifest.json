@@ -1,0 +1,20 @@
+{
+  "name": "CIE-10 & CIE-11 Clínico",
+  "short_name": "CIE Clínico",
+  "description": "Buscador clínico CIE-10 y CIE-11 con dictado por voz, IndexedDB y nota diagnóstica.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0284c7",
+  "lang": "es-MX",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

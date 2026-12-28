@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Logo CIE-10 y CIE-11">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="55%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="glassShine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="116" fill="url(#bgGrad)"/>
+  <rect x="24" y="24" width="464" height="220" rx="116" fill="url(#glassShine)"/>
+  <circle cx="256" cy="256" r="154" fill="none" stroke="#e0f2fe" stroke-opacity="0.28" stroke-width="10" stroke-dasharray="28 18"/>
+  <path d="M256 118v276M118 256h276" stroke="#ffffff" stroke-width="44" stroke-linecap="round" opacity="0.18"/>
+  <path d="M256 132v86M256 294v86M132 256h74l22-56 32 118 24-62h92"
+        fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="152" cy="152" r="22" fill="#38bdf8"/>
+  <circle cx="360" cy="360" r="22" fill="#2dd4bf"/>
+  <circle cx="360" cy="152" r="12" fill="#f8fafc"/>
+</svg>
